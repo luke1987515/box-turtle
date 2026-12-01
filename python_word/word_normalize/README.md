@@ -61,6 +61,15 @@ AIC Word 報告正常化專案：把不依 Word 撰寫慣例的報告（全直�
 
 另：semantics.py 修過「裸 `<w:b/>`（粗體 ON）誤讀成 absent」——跑簇一律用修後版。
 
+### 第 5 步拆 part（2026-12-01，split/merge PASS）
+- 5 個 part（章節＝AI 產出原子單位）：cover / ch1 / hba / raid / hdd
+- part = 自包含 mini-docx：完整 zip 複製、只換 word/document.xml（body slice＋
+  synthesized body sectPr）；本文件 body slice 不使用 r:id → merge 零 rels 重映射
+- 三門：merge 重建 document.xml **sha256 位元組級＝原版**、LO 25/25 零像素差、
+  Word 2010 20 頁＋逐頁相同
+- 坑：scratch venv 會被 24h 清空（venv 建持久位置）；GitHub API repo 根
+  endpoint 帶 trailing slash 時 fine-grained token 回 404
+
 ## 檔案
 - `parser.py` / `generate.py` / `compare.py` / `render_compare.py`：
   第 3 步 round-trip 管線（IR 解析／重組／XML 比對／渲染比對）
@@ -70,6 +79,8 @@ AIC Word 報告正常化專案：把不依 Word 撰寫慣例的報告（全直�
 - `build_scope2.py` / `build_scope3.py`：範圍 2/3 建置（樣式層＋段落重映射＋run 瘦身）
 - `scope3_clusters.py` / `scope3_families.py` / `scope3_family_detail.py`：
   簇重算（完整 effective 解算）與 21 家族 run 層明細
+- `parts.py`：第 5 步 split/merge（`parts.py split SRC [OUT]`、
+  `parts.py merge PARTSDIR [OUT]`）＋邊界安全 assert（bookmark/fldChar 不跨 part）
 
 ## 目標檔結構重點（2026 DVT 相容性報告版式）
 - 2 sections：封面（titlePg、信紙 first-only）+ 內文（無頁首頁尾 → 依 OOXML
@@ -90,7 +101,9 @@ AIC Word 報告正常化專案：把不依 Word 撰寫慣例的報告（全直�
 
 ## 下一步
 1. ~~正常化~~ 完成（範圍 1+2+3，2026-11-29）
-2. 拆 part（章節表為界）+ merge（rels 合併、r:id 全域重映射）——設計中
-3. 正式 PDF = Word 2010 管線轉驗證通過 docx 的產物（LO 只當 A/B 驗證引擎）
+2. ~~拆 part（章節表為界）+ merge~~ 完成（2026-12-01，三門 PASS，含位元組級
+   重建驗證）
+3. part 資料欄位 schema（data/layout 分離——AI 填資料＋挑 layout 產出 part）
+4. 正式 PDF = Word 2010 管線轉驗證通過 docx 的產物（LO 只當 A/B 驗證引擎）
 
 > 實驗原始檔（內部報告 docx）不放此 repo。
