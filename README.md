@@ -27,6 +27,7 @@ Bash、Python、PowerShell）
 | `Set_JBOD_HDD_Power_Off_On_ipmitool` | 用 ipmitool 控制磁碟電源 on/off |
 | `disk_led_tool_10_4` | 磁碟 LED 工具（10.4 版） |
 | `disk_ctrl_script_PowerShell` | 磁碟 write cache 檢查/設定（ps1） |
+| `Get-DiskChassisMap` | Disk→JBOD chassis/bay 對應工具（Disk#/廠牌/型號/容量/機箱/bay/SN），smartctl 完整型號自動偵測（ps1） |
 | `make_cache_off` / `make_disk_online` | 快速切換 write cache / disk online-offline |
 | `相容性測試_bat_檔` | 相容性測試 bat（write caching、156HDD offline/online） |
 | `sg_HDD_off` | 用 sg 工具讓 HDD offline |
