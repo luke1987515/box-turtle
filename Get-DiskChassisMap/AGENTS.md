@@ -2,7 +2,7 @@
 
 ## What this is
 
-A standalone Windows PowerShell diagnostic that maps every disk to its JBOD chassis/bay (+ vendor/model/capacity/SN). Run on the host itself; read-only; no SSH; only the built-in Storage module is required. `smartctl` is optional (auto-detected) for full, untruncated model names.
+A standalone diagnostic that maps every disk to its JBOD chassis/bay (+ vendor/model/capacity/SN). Two implementations: **Windows PowerShell** (`Get-DiskChassisMap.ps1`, joins WMI/CIM sources) and **Linux Python** (`Get-DiskChassisMap.py`, `lsblk`/`lsscsi`/`sg_ses`). Run on the host itself; read-only; no SSH. `smartctl` is optional (auto-detected) for full, untruncated model names.
 
 ## How to run
 
