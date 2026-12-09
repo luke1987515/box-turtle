@@ -6,9 +6,11 @@ A standalone Windows PowerShell diagnostic that maps every disk to its JBOD chas
 
 ## How to run
 
-- On the Windows host, as Administrator: `.\Get-DiskChassisMap.ps1`
-- Params: `-OutPath <csv path>`, `-NoSmartctl`, `-NoCsv`.
-- Read-only: it queries WMI/CIM and (optionally) `smartctl -i`, and writes only the CSV you point it at. Safe on a live rig.
+**Windows** (as Administrator): `.\Get-DiskChassisMap.ps1` — params `-OutPath <csv>`, `-NoSmartctl`, `-NoCsv`.
+
+**Linux** (as root): `sudo python3 Get-DiskChassisMap.py` — params `-o <csv>`, `--no-smartctl`, `--no-csv`. Needs `lsblk`/`lsscsi`/`sg_ses` (sg3_utils) + `smartctl` (smartmontools, recommended).
+
+- Read-only: both query disk/enclosure info and (optionally) `smartctl -i`, and write only the CSV you point them at. Safe on a live rig.
 
 ## Invariants — do NOT break
 
@@ -17,10 +19,13 @@ A standalone Windows PowerShell diagnostic that maps every disk to its JBOD chas
 3. **Disk# is volatile** (assigned at boot/enumeration). Never treat it as a durable key; SN / chassis+bay are stable.
 4. **Read-only.** The script must not modify disks, enclosures, partitions or system state.
 5. **Chassis label** strips the trailing ` P0`/` P1` so a dual-ESM chassis collapses to one — keep this.
+6. **Linux matching key = transport SAS address.** `Get-DiskChassisMap.py` matches each disk's `lsscsi -t` transport SAS address to the SES slot's **"SAS address"** field — NOT "attached SAS address" (the enclosure's own constant address), and NOT the disk's native WWN/SN (SES does not expose those). For SATA-tunneled disks the transport address is the expander-assigned SAS address, which is exactly what the SES slot reports — so SAS and SATA both match 1:1.
+7. **Linux: dedup multipath by SN.** Dual-ESM SAS disks appear as two `sdX` paths; collapse by Serial Number (57 paths → 36 unique). Never count paths as disks.
 
 ## Layout
 
-- `Get-DiskChassisMap.ps1` — the tool (UTF-8 BOM).
+- `Get-DiskChassisMap.ps1` — the Windows tool (UTF-8 BOM).
+- `Get-DiskChassisMap.py` — the Linux tool (Python 3 stdlib, UTF-8).
 - `README.md` / `README.zh-TW.md` — user docs (EN / zh-TW).
 - `AGENTS.md` — this file.
 
@@ -30,7 +35,7 @@ A standalone Windows PowerShell diagnostic that maps every disk to its JBOD chas
 generated_by: Hermes Agent (Nous Research)
 designed_by: luke1987515
 model: self-hosted Qwen family (backing model varies by session)
-verified: 2026-12-08 — real-hardware 36-disk / 2-chassis JBOD rig, 36/36 mapped, FAIL_COUNT=0
+verified: 2026-12-08 (Windows, 36/36) + 2026-12-09 (Linux, 35/35 HDD + system = 36 rows) — real-hardware 36-disk / 2-chassis JBOD rig, FAIL_COUNT=0
 ```
 
 Human designs and validates; AI assists. Not "AI-generated".
