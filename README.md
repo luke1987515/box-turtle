@@ -59,6 +59,7 @@ Bash、Python、PowerShell）
 | `fio 半自動2.0` | fio 半自動工具 2.0（cfg/sh，多國語） |
 | `Windos_fio_Stress_HDD_PowerShell` | Windows HDD fio 壓力測試（ps1） |
 | `IOmeter_bat_tool` | IOmeter 自動執行 bat 工具 |
+| `Expander_Uptime_Logger` | 壓力測試中輪詢 SAS expander uptime→CSV、下降自動標 RESET（expander reset 監控、單檔 ps1、96h 自動停） |
 | `generate_dd_file` | dd 檔案產生 + HDD wipe（`dd_Disk.sh`、`hdd_status.sh`） |
 
 ### BMC / IPMI / 偵測
