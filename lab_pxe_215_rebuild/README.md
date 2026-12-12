@@ -155,4 +155,4 @@ placeholders `__IFACE__`/`__PXE_IP__`/`__PXE_NET__` substituted at rebuild):
 
 ## License
 
-MIT (same as the lab tooling repos).
+CC0 1.0 Universal — same as the box-turtle repository root `LICENSE`.
