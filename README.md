@@ -86,6 +86,7 @@ Bash、Python、PowerShell）
 | `python_word` | 自動產生 Word 測試文件 |
 | `python_xlsx_to_pdf_good_to_go` | xlsx → PDF 測試報告（Jinja2） |
 | `merge_excel_by_column` | Excel 按欄合併（py） |
+| `lab_pxe_215_rebuild` | PXE 網路開機主機重建（dnsmasq ProxyDHCP 兩階段＋iPXE＋Ubuntu/MemTest86+ netboot；災難恢復一鍵腳本，雙語 README，含實機驗證記錄） |
 
 ### 其他工具 / 學習
 
