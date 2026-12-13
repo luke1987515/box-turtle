@@ -87,6 +87,7 @@ Bash、Python、PowerShell）
 | `python_xlsx_to_pdf_good_to_go` | xlsx → PDF 測試報告（Jinja2） |
 | `merge_excel_by_column` | Excel 按欄合併（py） |
 | `lab_pxe_215_rebuild` | PXE 網路開機主機重建（dnsmasq ProxyDHCP 兩階段＋iPXE＋Ubuntu/MemTest86+ netboot；災難恢復一鍵腳本，雙語 README，含實機驗證記錄） |
+| `lab_clonezilla_imaging` | PXE 全磁碟 Clonezilla 精靈（發現／保存／還原無人值守預檢腳本＋磁碟序號守衛＋QEMU 正反驗證＋實機 save/restore 全綠；含還原 RUNBOOK 與 iPXE 選單模板；雙語 README；零憑證、現場值全部佔位符） |
 
 ### 其他工具 / 學習
 

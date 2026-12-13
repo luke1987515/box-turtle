@@ -1,0 +1,111 @@
+#!ipxe
+#
+# AIC lab PXE menu - server __PXE_IP__ - built 2026-12-12; Clonezilla labels added 2026-12-13
+# 2026-12-13: added Clonezilla live 3.3.5-7 entry (key c) for DUT disk imaging
+# 2026-12-13: target-DUT auto-jump to Clonezilla discovery batch (:cz_batch)
+# 2026-12-13: cz_batch kernel line = QEMU-VALIDATED unattended params (fix3/fix4):
+#   live-getty + console=ttyS0 last  -> S03prep sets ocs_live_run_tty=/dev/ttyS0
+#   keyboard-layouts=NONE + ocs_lang=en_US.UTF-8 -> suppresses the interactive
+#   "Keyboard Configuration" dialog (BOTH must be non-empty, else ocs-lang-kbd-conf prompts)
+#   ocs_prerun1/2 (quoted) -> fetch+run cz-discovery.sh; report scp'd back; poweroff
+# 2026-12-13: Phase C - :cz_save label added (unattended whole-disk savedisk);
+#   auto-jump RETARGETED to :cz_save. :cz_batch KEPT for re-discovery
+#   (re-point the iseq line below to cz_batch, or comment the iseq line out).
+# 2026-12-13: :cz_restore label added (unattended whole-disk RESTORE;
+#   DESTRUCTIVE - serial-guarded). The iseq auto-jump is a MANUAL switch:
+#   retarget + uncomment only for a guarded imaging run, then disable again (RUNBOOK.md).
+# Chain: ProxyDHCP -> TFTP first-stage iPXE -> this menu (HTTP) -> payloads (HTTP)
+# NOTE: ALWAYS use the FULL IP in URLs. Bare "A.B" shorthand parses as A.0.0.B!
+#
+# --- Phase C jump (2026-12-13, retargeted from :cz_batch) ---
+# Auto-jump state in this template: DISABLED — PXE boots land on the normal menu (20s default = ubuntu).
+# When ENABLED, every PXE boot of the target DUT (OS NIC MAC __CLIENT_MAC__) skips this menu and goes
+# straight to the iseq target label (e.g. :cz_save = UNATTENDED FULL-DISK SAVE:
+# serial-guarded savedisk -> NFS repo on the PXE host -> machine powers off when done).
+# To test other menu entries on this machine, comment out the iseq line below.
+# The trailing "||" is MANDATORY: without it a failed script line aborts the WHOLE
+# script (iPXE iseq returns -ERANGE on mismatch -> abort without ||).
+# DISABLED (template default; re-enable by removing this prefix): iseq ${net0/mac} __CLIENT_MAC__ && goto cz_save ||
+# --- end Phase C jump ---
+
+:start
+menu AIC Lab PXE - __PXE_IP__
+item --key u ubuntu   Ubuntu Server 24.04 LTS installer (netboot)
+item --key m memtest  MemTest86+ v9.10 (memory test; Secure Boot must be off)
+item --key c clonez   Clonezilla live 3.3.5-7 (disk imaging; save/restore via SSH)
+item --key s shell    iPXE shell
+item --key x local    Boot local disk
+choose --timeout 20000 --default ubuntu selected
+goto ${selected}
+
+:ubuntu
+kernel http://__PXE_IP__/ubuntu/casper/vmlinuz ip=dhcp url=http://__PXE_IP__/ubuntu/ubuntu-24.04.5-live-server-amd64.iso root=/dev/ram0 ramdisk_size=1500000 cloud-config-url=/dev/null
+initrd http://__PXE_IP__/ubuntu/casper/initrd
+boot
+
+:clonez
+kernel http://__PXE_IP__/clonezilla/vmlinuz boot=live username=user union=overlay config components quiet noswap edd=on nomodeset nodmraid net.ifnames=0 nosplash noprompt ocs_live_run=ocs-live-general ocs_live_batch=no fetch=http://__PXE_IP__/clonezilla/filesystem.squashfs
+initrd http://__PXE_IP__/clonezilla/initrd.img
+boot || goto start
+
+:cz_batch
+# Unattended discovery batch (Phase B boot 1): base params as :clonez plus the
+# QEMU-validated unattended set. Quotes around prerun values are REQUIRED
+# (multi-word); iPXE preserves them verbatim (split_command+concat_args) and
+# Clonezilla parse_cmdline_option extracts+sourced the quoted value (shell strips
+# quotes), then ocs-run-boot-param evals it. ocs_prerun1 runs before ocs_prerun2
+# (grep -Ewo + sort -V). Verified end-to-end in QEMU 2026-12-13 (fix3): prerun ->
+# cz-discovery.sh -> report scp'd to /srv/images/clonezilla/reports/ -> poweroff.
+# KEPT for re-discovery: re-point the iseq line above to cz_batch.
+kernel http://__PXE_IP__/clonezilla/vmlinuz boot=live username=user union=overlay config components quiet noswap edd=on nomodeset nodmraid net.ifnames=0 nosplash noprompt live-getty keyboard-layouts=NONE ocs_lang=en_US.UTF-8 ocs_live_run=ocs-live-general ocs_live_batch=no ocs_prerun1="curl -fsS -o /tmp/cz-disc.sh http://__PXE_IP__/clonezilla/cz-discovery.sh" ocs_prerun2="bash /tmp/cz-disc.sh" console=tty0 console=ttyS0,115200 fetch=http://__PXE_IP__/clonezilla/filesystem.squashfs
+initrd http://__PXE_IP__/clonezilla/initrd.img
+boot || goto start
+
+:cz_save
+# Unattended whole-disk SAVE (real-machine verified 2026-12-13):
+# same QEMU+real-client-validated headless set as :cz_batch, with:
+#   ocs_prerun1  -> fetch cz-save.sh
+#   ocs_live_run -> "bash /tmp/cz-save.sh" (S03prep rewrites /etc/ocs/ocs-live.conf
+#                   from cmdline params incl. ocs_live_run; ocs-live-run-menu evals
+#                   it after prerun; source-verified 2026-12-13)
+# cz-save.sh: serial guard (__TARGET_SN__) -> mount NFS repo (__PXE_IP__:/srv/images/
+# clonezilla at /home/partimag = ocsroot default) -> free-space check >100G ->
+# refuse if image exists -> ocs-sr -b -z9 -p poweroff savedisk
+# __IMAGE_NAME__ nvme0n1. On success ocs-sr powers off the machine
+# itself (sync first); on any failure the script trap powers off. Live progress:
+# /srv/images/clonezilla/logs/ on the PXE host; full log lands in <image>/clonezilla-img.
+kernel http://__PXE_IP__/clonezilla/vmlinuz boot=live username=user union=overlay config components quiet noswap edd=on nomodeset nodmraid net.ifnames=0 nosplash noprompt live-getty keyboard-layouts=NONE ocs_lang=en_US.UTF-8 ocs_live_batch=no ocs_prerun1="curl -fsS -o /tmp/cz-save.sh http://__PXE_IP__/clonezilla/cz-save.sh" ocs_live_run="bash /tmp/cz-save.sh" console=tty0 console=ttyS0,115200 fetch=http://__PXE_IP__/clonezilla/filesystem.squashfs
+initrd http://__PXE_IP__/clonezilla/initrd.img
+boot || goto start
+
+:cz_restore
+# Unattended whole-disk RESTORE (real-machine verified 2026-12-13):
+# same QEMU-validated headless set as :cz_save, with:
+#   ocs_prerun1  -> fetch cz-restore.sh
+#   ocs_live_run -> "bash /tmp/cz-restore.sh"
+# cz-restore.sh: serial guard (__TARGET_SN__) -> mount NFS repo -> validate
+# image dir + clonezilla-img tag + parts + target disk size -> ocs-sr -b -q2
+# -p poweroff restoredisk __IMAGE_NAME__ nvme0n1. RESTORE IS
+# DESTRUCTIVE: the guard refuses on ANY serial mismatch BEFORE any write;
+# ocs-sr also re-runs chkimg on the image first. On success ocs-sr writes
+# back EFI NVRAM boot entries from <image>/efi-nvram.dat (UEFI boxes only),
+# then powers the machine off itself; on failure the script trap powers off.
+# Success ground truth = "End of restoredisk job" in logs/ocs-sr-<stamp>.log
+# (NO tag is produced on restore — unlike savedisk).
+kernel http://__PXE_IP__/clonezilla/vmlinuz boot=live username=user union=overlay config components quiet noswap edd=on nomodeset nodmraid net.ifnames=0 nosplash noprompt live-getty keyboard-layouts=NONE ocs_lang=en_US.UTF-8 ocs_live_batch=no ocs_prerun1="curl -fsS -o /tmp/cz-restore.sh http://__PXE_IP__/clonezilla/cz-restore.sh" ocs_live_run="bash /tmp/cz-restore.sh" console=tty0 console=ttyS0,115200 fetch=http://__PXE_IP__/clonezilla/filesystem.squashfs
+initrd http://__PXE_IP__/clonezilla/initrd.img
+boot || goto start
+
+:memtest
+kernel http://__PXE_IP__/memtest/mt86p_910_x86_64 || goto memtest-i586
+boot || goto start
+
+:memtest-i586
+kernel http://__PXE_IP__/memtest/mt86p_910_i586 || echo "memtest: payload load failed"
+boot || goto start
+
+:shell
+shell
+
+:local
+exit
