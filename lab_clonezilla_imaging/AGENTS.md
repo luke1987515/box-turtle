@@ -37,8 +37,8 @@ records).
 - Field: deploy token-replaced copies to the PXE host's
   `/srv/http/clonezilla/`, retarget + uncomment the menu `iseq` line, then
   follow RUNBOOK.md (prechecks → guarded trigger → monitor → verify → cleanup).
-- Sandbox: QEMU replication harness (internal skill `lab-pxe-215`,
-  references/qemu-pxe-replication.md); use the `*-test.sh` variants with
+- Sandbox: QEMU replication harness (operator-side internal docs); use the
+  `*-test.sh` variants with
   synthetic image names and a virtual NVMe presenting the guard serial.
 
 ## Layout
