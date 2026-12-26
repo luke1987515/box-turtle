@@ -16,10 +16,12 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > history 狀態見各目錄 `MIGRATED_FROM.md`。
 >
 > 2026-12-26（第二回合整理）：刪除 `__pycache__`／`*.bak`／無引用實驗複本（copy.robot、copy2.robot）等垃圾；根目錄 6 支散檔移入 `misc_scripts/`。
+>
+> 2026-12-26（第三回合整理）：練習／個人目錄（抽獎、WASM、Sphinx、Tkinter、選單示例、樂趣優先文件）移入 `archive/`；刪除與 `get_EXP_console_linux` 內容完全相同重複的 `get_EXP_console/`。
 
 ## 結構總覽
 
-（2026-12-26 整理，79 個子目錄、719 檔；主要語言：Batch、Robot Framework、
+（2026-12-26 整理，71 個子目錄、718 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制
@@ -84,10 +86,10 @@ Bash、PowerShell、Python）
 | `set_bmc_time` / `compare_bmc_time` | BMC 時間設定 / 比對 |
 | `sol_screen_all_EXP` | SOL 截圖（all EXP） |
 | `minicom_get_exp_info` | minicom 抓 EXP 資訊 |
-| `get_EXP_console` / `_linux` / `_with_check_counters_linux` | EXP console 擷取（Windows/Linux，含 counter 檢查版） |
+| `get_EXP_console_linux` / `_with_check_counters_linux` | EXP console 擷取（Linux，含 counter 檢查版；內容完全相同重複的 `get_EXP_console/` 已刪） |
 | `Read_E1S_Temp` | 讀 E1S 溫度 |
 | `misc_scripts/127_BMC_data_reading_for_30_times` | BMC 讀值 30 次（bat） |
-| `bash_menu_list_example` / `linux_bash_menu_list_example` | bash 選單示例（內含 ipmitool/sg 工具、BMC 密碼/時間 bat） |
+| `archive/bash_menu_list_example` / `archive/linux_bash_menu_list_example` | bash 選單示例（內含 ipmitool/sg 工具、BMC 密碼/時間 bat） |
 | `Get-HostInfo` | 主機資訊（ps1） |
 | `misc_scripts/ipmitool_reboot.sh` | ipmitool 循環讀 sel time / 資訊（bash） |
 | `misc_scripts/minicom_script_counters.txt` | minicom 腳本範例：定時送 counters 並記錄輸出 |
@@ -116,7 +118,7 @@ Bash、PowerShell、Python）
 | `make_4U60_SE_4U90_SE_tarball_script` | 4U60/4U90 SE tarball 產生腳本 |
 | `pdf_reader2` | PDF 讀取（py） |
 | `system_info_checker` | 系統資訊檢查（py） |
-| `simple_tkinter_gui` | Tkinter GUI 練習（py） |
+| `archive/simple_tkinter_gui` | Tkinter GUI 練習（py） |
 | `J2026-01-G5` | J2026 NVMe 資訊擷取（sh） |
 | `run_vastdata` | vastdata 相關 |
 | `print_time` | 顯示時間（sh） |
@@ -124,10 +126,10 @@ Bash、PowerShell、Python）
 | `misc_scripts/set_1920x1080.sh` | CentOS 7.4 解析度設定（xrandr/gtf，放 /etc/profile.d） |
 | `get_local_date_time_win` | 取本機日期時間 ISO 格式（bat，wmic） |
 | `misc_scripts/interactive_console_output.xml` | Robot Framework Interactive Console 輸出範例（vscode extension 產） |
-| `luke8` / `luke9` | WebAssembly helloworld 練習 |
-| `Ofun(樂趣優先)` | 「樂趣優先」文件 |
-| `新增資料夾` | 抽獎 bat |
-| `sphinx` | Sphinx 文件練習 |
+| `archive/luke8` / `archive/luke9` | WebAssembly helloworld 練習 |
+| `archive/Ofun(樂趣優先)` | 「樂趣優先」文件 |
+| `archive/新增資料夾` | 抽獎 bat |
+| `archive/sphinx` | Sphinx 文件練習 |
 
 ## 環境說明
 
