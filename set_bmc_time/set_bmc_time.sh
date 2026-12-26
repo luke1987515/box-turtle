@@ -3,7 +3,7 @@
 # 設定遠端 BMC 資訊
 BMC_IP="192.168.11.11"
 BMC_USER="admin"
-BMC_PASS="admin123"
+BMC_PASS="CHANGE_ME"
 
 # 取得當前 UTC 日期和時間
 current_datetime=$(date -u +"%m/%d/%Y %H:%M:%S")

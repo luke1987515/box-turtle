@@ -18,31 +18,31 @@
 
 #############################################
 # show add on card NVMe device in pcie switch
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-low 128
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-low 129
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-low 137
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-low 138
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-low 128
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-low 129
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-low 137
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-low 138
 sleep 1
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-high 128
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-high 129
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-high 137
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-high 138
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-high 128
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-high 129
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-high 137
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-high 138
 sleep 1
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-input 128
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-input 129
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-input 137
-sshpass -p superuser ssh sysadmin@192.168.1.235 gpiotool --set-dir-input 138
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-input 128
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-input 129
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-input 137
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 gpiotool --set-dir-input 138
 sleep 1
 
 
 ###################################################
 # After BMC AC cycle all tmp file restore to default
 # copy run_picocom to BMC tmp
-sshpass -p superuser scp run_picocom.sh sysadmin@192.168.1.235:/tmp/run_picocom.sh
+sshpass -p CHANGE_ME scp run_picocom.sh sysadmin@192.168.1.235:/tmp/run_picocom.sh
 # make run_picocom execable
-sshpass -p superuser ssh sysadmin@192.168.1.235 chmod 777 /tmp/run_picocom.sh
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 chmod 777 /tmp/run_picocom.sh
 # get PCIe switch info
-sshpass -p superuser ssh sysadmin@192.168.1.235 /tmp/run_picocom.sh
+sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 /tmp/run_picocom.sh
 
 #date > log.txt
-#sshpass -p superuser ssh sysadmin@192.168.1.235 /tmp/run_picocom.sh >> log.txt
+#sshpass -p CHANGE_ME ssh sysadmin@192.168.1.235 /tmp/run_picocom.sh >> log.txt

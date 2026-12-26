@@ -4,7 +4,7 @@
 :: 作者： luke.chen luke.chen@aicipc.com.tw
 
 
-set BMC_Password=admin123
+set BMC_Password=CHANGE_ME
 set BMC_IP=192.168.11.11
 set slot_num=12
 
@@ -67,7 +67,7 @@ REM set slot_num=60
 
 REM echo %slot_num%
 
-set BMC_Password=admin123
+set BMC_Password=CHANGE_ME
 set BMC_IP=192.168.11.11
 
 :: 

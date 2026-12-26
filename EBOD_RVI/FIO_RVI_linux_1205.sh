@@ -285,10 +285,10 @@ if [[ "$mode" == "1" && ("$submode" == "a" || "$submode" == "c") ]]; then
     if [[ "$shutdown_choice" == "1" ]]; then
         echo "⏳ 測試完成，系統將於 180 秒後自動關機..."
         sleep 180
-        echo "ipmitool -I lanplus -H 192.168.15.74 -U admin -P admin123 power off"
-        ipmitool -I lanplus -H 192.168.15.74 -U admin -P admin123 power off
-        echo "ipmitool -I lanplus -H 192.168.15.75 -U admin -P admin123 power off"
-        ipmitool -I lanplus -H 192.168.15.75 -U admin -P admin123 power off
+        echo "ipmitool -I lanplus -H 192.168.15.74 -U admin -P CHANGE_ME power off"
+        ipmitool -I lanplus -H 192.168.15.74 -U admin -P CHANGE_ME power off
+        echo "ipmitool -I lanplus -H 192.168.15.75 -U admin -P CHANGE_ME power off"
+        ipmitool -I lanplus -H 192.168.15.75 -U admin -P CHANGE_ME power off
         sleep 180
         shutdown -h now
     else

@@ -5,12 +5,12 @@ Library     SeleniumLibrary
 
 
 *** Variables ***
-${bmc_login}    -I lanplus -H 192.168.11.11 -U admin -P admin123
+${bmc_login}    -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME
 ${file_name}    file_with_variable
 ${BROWSER}      Chrome
 ${URL}          https://192.168.11.11/
 ${USERNAME}     admin
-${PASSWORD}     admin123
+${PASSWORD}     CHANGE_ME
 ${EXPECTED_TITLE}    AIC BMC System
 ${expected_alert_message_1}    Click OK if you want to continue resetting the user's password.
 ${expected_alert_message_2}    Unable to reset the Password for the User. Please try again later
@@ -35,7 +35,7 @@ ${expected_alert_message_2}    Unable to reset the Password for the User. Please
     Maximize Browser Window
     sleep    2
     Input Text    userid    ${USERNAME}
-    Input Password    password    admin123123
+    Input Password    password    CHANGE_ME
     Click Button    btn-login
     sleep    2
     #Page Should Contain    Login Failed
@@ -49,7 +49,7 @@ ${expected_alert_message_2}    Unable to reset the Password for the User. Please
     Maximize Browser Window
     sleep    2
     Input Text    userid    ${USERNAME}
-    Input Password    password    admin123123
+    Input Password    password    CHANGE_ME
     Click Button    btn-login
     sleep    2
     Page Should Contain    Login Failed

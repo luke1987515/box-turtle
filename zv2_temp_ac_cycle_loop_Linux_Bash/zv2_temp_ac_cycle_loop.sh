@@ -108,7 +108,7 @@ AC_HELPER_DIR="${AC_HELPER_DIR:-/ED/QT_Cycling_Multi-SVR-AC}"
 OS_USER="root"
 OS_KEY="/root/.ssh/id_ed25519"   # AC server → 待測物 OS 的金鑰（免密 ssh）
 BMC_USER="admin"
-BMC_PASS="adminvastdata"
+BMC_PASS="CHANGE_ME"
 
 # SSH bootstrap（新 AC server＋新 DUT 環境用；舊環境已免密時自動跳過）
 DUT_PASS="rootvastdata"   # 只用於首次裝公鑰（expect）；已免密則完全不用

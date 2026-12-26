@@ -233,8 +233,8 @@ if "%shutdownChoice%"=="1" (
 
     echo Executing JBOD Power Off commands via IPMI...
     if exist ipmitool.exe (
-        ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 power off
-        ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 power off
+        ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME power off
+        ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME power off
     ) else (
         echo WARNING: ipmitool.exe not found. Skipping JBOD power off.
     )

@@ -38,7 +38,7 @@ REM Default IP and credentials
 set BMC_IP=192.168.11.11
 set DEFAULT_USER=admin
 set DEFAULT_PASS=admin
-set NEW_PASS=admin123
+set NEW_PASS=CHANGE_ME
 
 REM Function: Check if BMC is reachable
 ping -n 2 -w 1000 %BMC_IP% >nul
@@ -53,20 +53,20 @@ REM Try default password
 ipmitool.exe -I lanplus -H %BMC_IP% -U %DEFAULT_USER% -P %DEFAULT_PASS% mc info >nul 2>&1
 if %errorlevel% equ 0 (
     echo Current password is the default admin
-    set /p response=Do you want to change it to "admin123"? (y/n)
+    set /p response=Do you want to change it to "CHANGE_ME"? (y/n)
     if /I "%response%"=="y" (
         ipmitool.exe -I lanplus -H %BMC_IP% -U %DEFAULT_USER% -P %DEFAULT_PASS% user set password 2 %NEW_PASS%
-        echo Password has been changed to "admin123".
+        echo Password has been changed to "CHANGE_ME".
     ) else (
         echo Password change skipped.
     )
 ) else (
-    REM Try common password admin123
+    REM Try common password CHANGE_ME
     ipmitool.exe -I lanplus -H %BMC_IP% -U %DEFAULT_USER% -P %NEW_PASS% mc info >nul 2>&1
     if %errorlevel% equ 0 (
-        echo Current password is "admin123".
+        echo Current password is "CHANGE_ME".
     ) else (
-        echo Password is neither "admin" nor "admin123".
+        echo Password is neither "admin" nor "CHANGE_ME".
     )
 )
 

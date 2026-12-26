@@ -24,14 +24,14 @@ set dayHM=%day%_%hh%%time:~3,2%
 
 :: Set parameter
 set ipaddr=localhost
-set remote=-I lanplus -H %ipaddr% -U admin -P admin
+set remote=-I lanplus -H %ipaddr% -U admin -P CHANGE_ME
 set sleeptime=4
 set /a count=0
 
 :: Get user parameter 
 if not "%1" == "" (
     set ipaddr=%1
-    set remote=-I lanplus -H %1 -U admin -P admin
+    set remote=-I lanplus -H %1 -U admin -P CHANGE_ME
 ) else (
     set remote=%1
 )

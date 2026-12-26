@@ -16,7 +16,7 @@
 # Environmental variables
 IP="192.168.11.11"
 UserName="admin"
-PassWord="admin"
+PassWord="***"
 
 Sensor_ID="Temp_PSU1"
 

@@ -180,7 +180,7 @@ classify_board() {
   while read -r ip mac; do
     [ -n "$ip" ] && [ -n "$mac" ] || continue
     # ipmi_try = site creds (BMC_PASS) first, vendor defaults fallback --
-    # a real BMC may use non-default creds (admin123), and a default-cred
+    # a real BMC may use non-default creds, and a default-cred
     # check alone would file it under the DUT candidates
     if ipmi_try "$ip" chassis power status >/dev/null; then
       B_IP=$ip; B_MAC=$mac

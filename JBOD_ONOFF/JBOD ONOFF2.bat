@@ -46,9 +46,9 @@ timeout /t 120
 :: ===== Get First Log(logfile0.txt) =====
 ::diskpart /s HDD.txt > logfile0.txt
 
-"C:\Users\Administrator\Desktop\JBOD ONOFF\putty\PLINK.EXE" -batch -ssh %IP_PRI% -l administrator -pw `1q "echo list disk > list_disk.txt && diskpart /s list_disk.txt && del list_disk.txt" > logfile_PRI_0.txt
+"C:\Users\Administrator\Desktop\JBOD ONOFF\putty\PLINK.EXE" -batch -ssh %IP_PRI% -l administrator -pw CHANGE_ME "echo list disk > list_disk.txt && diskpart /s list_disk.txt && del list_disk.txt" > logfile_PRI_0.txt
 ping 127.0.0.1 -n 2 -w 1000 > nul
-"C:\Users\Administrator\Desktop\JBOD ONOFF\putty\PLINK.EXE" -batch -ssh %IP_SEC% -l administrator -pw `1q "echo list disk > list_disk.txt && diskpart /s list_disk.txt && del list_disk.txt" > logfile_SEC_0.txt
+"C:\Users\Administrator\Desktop\JBOD ONOFF\putty\PLINK.EXE" -batch -ssh %IP_SEC% -l administrator -pw CHANGE_ME "echo list disk > list_disk.txt && diskpart /s list_disk.txt && del list_disk.txt" > logfile_SEC_0.txt
 ping 127.0.0.1 -n 2 -w 1000 > nul
 :: ===== AC_OFF =====
 call "C:\Users\Administrator\Desktop\JBOD ONOFF\LCUS-1_CH340T_USB_powered_relay\off.bat"
@@ -89,11 +89,11 @@ timeout /t %timeout_ON%
 echo Get %IP_PRI% logfile_PRI_%count%
 ::start "" /min "Reading BMC.bat"
 ::diskpart /s HDD.txt > logfile%count%.txt
-"C:\Users\Administrator\Desktop\JBOD ONOFF\putty\PLINK.EXE" -batch -ssh %IP_PRI% -l administrator -pw `1q "echo list disk > list_disk.txt && diskpart /s list_disk.txt && del list_disk.txt" > logfile_PRI_%count%.txt
+"C:\Users\Administrator\Desktop\JBOD ONOFF\putty\PLINK.EXE" -batch -ssh %IP_PRI% -l administrator -pw CHANGE_ME "echo list disk > list_disk.txt && diskpart /s list_disk.txt && del list_disk.txt" > logfile_PRI_%count%.txt
 ping 127.0.0.1 -n 3 -w 1000 > nul
 
 echo Get %IP_SEC% logfile_SEC_%count%
-"C:\Users\Administrator\Desktop\JBOD ONOFF\putty\PLINK.EXE" -batch -ssh %IP_SEC% -l administrator -pw `1q "echo list disk > list_disk.txt && diskpart /s list_disk.txt && del list_disk.txt" > logfile_SEC_%count%.txt
+"C:\Users\Administrator\Desktop\JBOD ONOFF\putty\PLINK.EXE" -batch -ssh %IP_SEC% -l administrator -pw CHANGE_ME "echo list disk > list_disk.txt && diskpart /s list_disk.txt && del list_disk.txt" > logfile_SEC_%count%.txt
 ping 127.0.0.1 -n 3 -w 1000 > nul
 
 fc logfile_PRI_0.txt logfile_PRI_%count%.txt > nul

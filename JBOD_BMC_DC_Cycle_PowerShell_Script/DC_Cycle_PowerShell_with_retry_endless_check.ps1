@@ -31,14 +31,14 @@ for ($i = 1; $i -le 300; $i++) {
 
     # --- Step 1: Power Off ---
     Write-Host "[$i] 正在執行 Power Off..." -ForegroundColor Yellow
-    .\ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 power off | Add-Content -Path $logPath
+    .\ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME power off | Add-Content -Path $logPath
     
     Write-Host "等待 60 秒..."
     Start-Sleep -Seconds 60
 
     # --- Step 2: Power On ---
     Write-Host "[$i] 正在執行 Power On..." -ForegroundColor Yellow
-    .\ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 power on | Add-Content -Path $logPath
+    .\ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME power on | Add-Content -Path $logPath
     
     Write-Host "等待 120 秒 (基礎啟動時間)..."
     Start-Sleep -Seconds 120

@@ -4,7 +4,7 @@ setlocal enabledelayedexpansion
 rem Set BMC information
 set BMC_IP=192.168.11.11
 set BMC_USER=admin
-set BMC_PASS=admin123
+set BMC_PASS=CHANGE_ME
 
 rem Check if ipmitool is installed
 where ipmitool >nul 2>nul

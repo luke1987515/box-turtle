@@ -5,7 +5,7 @@ local_time=$(date -u +"%Y-%m-%d %H:%M:%S")
 echo "系統 UTC 時間：$local_time"
 
 # 從 BMC 讀取時間，並格式轉換成 YYYY-MM-DD HH:MM:SS 格式
-bmc_time=$(ipmitool -I lanplus -H 192.168.11.11 -U admin -P admin123 sel time get | grep -oP '\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}' | sed 's|\([0-9]\{2\}\)/\([0-9]\{2\}\)/\([0-9]\{4\}\) \([0-9:]\{8\}\)|\3-\1-\2 \4|')
+bmc_time=$(ipmitool -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME sel time get | grep -oP '\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}' | sed 's|\([0-9]\{2\}\)/\([0-9]\{2\}\)/\([0-9]\{4\}\) \([0-9:]\{8\}\)|\3-\1-\2 \4|')
 echo "BMC 時間：$bmc_time"
 
 # 比較兩者時間

@@ -21,7 +21,7 @@
 SETLOCAL ENABLEDELAYEDEXPANSION
 
 :: 設定 IPMI 相關 
-set BMC_Password=admin123
+set BMC_Password=CHANGE_ME
 set BMC_IP=192.168.11.11
 
 :: 設定 Log 檔名

@@ -8,13 +8,13 @@
 for /l %%x in (1, 1, 30) do (
     echo %%x
     echo Show mc info
-    ipmitool.exe -H 192.168.19.83 -U admin -P admin mc info
+    ipmitool.exe -H 192.168.19.83 -U admin -P CHANGE_ME mc info
 
     :: Sleep 1 sec
     ping 127.0.0.1 -n 2 > nul
 
     echo Show SDR
-    ipmitool.exe -H 192.168.19.83 -U admin -P admin sdr
+    ipmitool.exe -H 192.168.19.83 -U admin -P CHANGE_ME sdr
 
     :: Sleep 1 sec
     ping 127.0.0.1 -n 2 > nul

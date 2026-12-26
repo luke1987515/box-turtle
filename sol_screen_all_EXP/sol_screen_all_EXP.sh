@@ -13,8 +13,8 @@
 
 
 LogFileName=zone.txt
-#BMC_Passwd=admin
-BMC_Passwd=admin123
+#BMC_Passwd=***
+BMC_Passwd=CHANGE_ME
 CmdDelayTime=1
 ExpDelayTime=1
 

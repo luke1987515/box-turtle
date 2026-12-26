@@ -5,7 +5,7 @@ Library     SeleniumLibrary
 
 
 *** Variables ***
-${bmc_login}    -I lanplus -H 192.168.11.11 -U admin -P admin123
+${bmc_login}    -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME
 ${file_name}    file_with_variable
 
 
@@ -14,7 +14,7 @@ ${file_name}    file_with_variable
 #    Set Suite Variable    ${file_name}    BMC_sel_clear
 #    ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel clear
 #    sleep    3
-#    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 fru
+#    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
 #    ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel list
 #    Log to console    ${\n}
 #    Log to console    ${result}
@@ -29,7 +29,7 @@ ${file_name}    file_with_variable
 Perform Hot-swap the power module and power cord ten times, and verify the functions be listed on right side. 1
     [Documentation]    Hot-swap PSU under 'power on' state, check fail LED, beeper, and console status that can work properly.
     Set Suite Variable    ${file_name}    EXP_console_sensor
-    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 fru
+    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
     ${result}    Run    del /S EXP_console_sensor.txt
     ${result}    Run
     ...    ${EXECDIR}/tool/teraterm-4.106/ttermpro.exe /I /C=3 /BAUD=38400 /L=${EXECDIR}/${file_name}.txt /M=${EXECDIR}/tool/teraterm-4.106/script/exp_sensor.ttl
@@ -99,7 +99,7 @@ Perform Hot-swap the power module and power cord ten times, and verify the funct
 Test Case sel list
     Set Suite Variable    ${file_name}    BMC_sel_list
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel clear
-    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 fru
+    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
     ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel list
     Log to console    ${\n}
     Log to console    ${result}
@@ -114,7 +114,7 @@ Test Case sel list
 Test Case sel elist
     Set Suite Variable    ${file_name}    BMC_sel_elist
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel clear
-    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 fru
+    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
     ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel elist
     Log to console    ${\n}
     Log to console    ${result}
@@ -131,7 +131,7 @@ Open 192.168.11.11 --- Chrome
     Maximize Browser Window
     sleep    2
     Input Text    userid    admin
-    Input Password    password    admin123
+    Input Password    password    CHANGE_ME
     Click Button    btn-login
     #Page Should Contain    Welcome,
     sleep    5

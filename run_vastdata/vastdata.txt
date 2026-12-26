@@ -43,24 +43,24 @@ pscp Ceres_MCU_v0.0.2.8.hex sysadmin@192.168.10.2:/tmp/AAA
 
 sysadmin
 superuser
-ipmitool -H 127.0.0.1 -U admin -P admin sensor
+ipmitool -H 127.0.0.1 -U admin -P CHANGE_ME sensor
 
-ipmitool -H 127.0.0.1 -U admin -P admin sel elist
+ipmitool -H 127.0.0.1 -U admin -P CHANGE_ME sel elist
 
-ipmitool -I lan -H 127.0.0.1 -U admin -P admin raw 0x3a 0xcb 0x0 0x8 0x2f 0x74 0x6d 0x70 0x2f 0x41 0x41 0x41
+ipmitool -I lan -H 127.0.0.1 -U admin -P CHANGE_ME raw 0x3a 0xcb 0x0 0x8 0x2f 0x74 0x6d 0x70 0x2f 0x41 0x41 0x41
 
-ipmitool -I lanplus -H 192.168.10.2 -U admin -P admin sel elist
-ipmitool -I lanplus -H 192.168.10.1 -U admin -P admin sel elist
+ipmitool -I lanplus -H 192.168.10.2 -U admin -P CHANGE_ME sel elist
+ipmitool -I lanplus -H 192.168.10.1 -U admin -P CHANGE_ME sel elist
 
 
 
 ##### NEW MCU Version ######
 
-C:\ipmitool_win>ipmitool.exe -I lan -H 192.168.10.1 -U admin -P admin raw 0x3a 0xca
+C:\ipmitool_win>ipmitool.exe -I lan -H 192.168.10.1 -U admin -P CHANGE_ME raw 0x3a 0xca
  01 00 01 01 00 00 02 07 00 00 02 07 01 04 04 01
  01 04 00 02 00 04 00 01
 
-C:\ipmitool_win>ipmitool.exe -I lan -H 192.168.10.2 -U admin -P admin raw 0x3a 0xca
+C:\ipmitool_win>ipmitool.exe -I lan -H 192.168.10.2 -U admin -P CHANGE_ME raw 0x3a 0xca
  00 01 01 01 00 00 02 07 00 00 02 07 01 04 04 01
  01 04 00 02 00 04 00 01
 
@@ -69,7 +69,7 @@ C:\ipmitool_win>ipmitool.exe -I lan -H 192.168.10.2 -U admin -P admin raw 0x3a 0
 
 ##### OLD MCU Version ######
 
-C:\ipmitool_win>ipmitool.exe -I lan -H 192.168.10.1 -U admin -P admin raw 0x3a 0
+C:\ipmitool_win>ipmitool.exe -I lan -H 192.168.10.1 -U admin -P CHANGE_ME raw 0x3a 0
 xca
  01 fe 01 01 00 00 00 00 ff ff ff ff 01 04 04 01
  01 04 00 02 00 04 00 01

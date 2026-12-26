@@ -2,7 +2,7 @@
 
 BMC_ipaddress=192.168.19.218
 BMC_username=jdroot
-BMC_password=5t^Y7u*I
+BMC_password=CHANGE_ME
 
 i=0
 while [ 0==0 ]

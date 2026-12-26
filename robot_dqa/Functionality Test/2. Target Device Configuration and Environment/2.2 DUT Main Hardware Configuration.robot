@@ -4,14 +4,14 @@ Library     String
 
 
 *** Variables ***
-${bmc_login}    -I lanplus -H 192.168.11.11 -U admin -P admin123
+${bmc_login}    -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME
 ${file_name}    file_with_variable
 
 
 *** Test Cases ***
 BMC 1
     Set Suite Variable    ${file_name}    BMC_name
-    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 fru
+    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
     ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} raw 0x3a 0x33
     Log to console    ${\n}
     Log to console    ${result}
@@ -25,7 +25,7 @@ BMC 1
 
 BMC - mc selftest
     Set Suite Variable    ${file_name}    BMC_mc_selftest
-    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 mc info
+    #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME mc info
     ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} mc selftest
     Log to console    ${\n}
     Log to console    ${result}

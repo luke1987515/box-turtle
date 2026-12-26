@@ -25,9 +25,9 @@ IPMI_HOST=${IPMI_HOST:-192.168.11.11}
 read -t 10 -p "Enter IPMI Username (default: admin): " IPMI_USER
 IPMI_USER=${IPMI_USER:-admin}
 
-read -t 10 -sp "Enter IPMI Password (default: admin123): " IPMI_PASS
+read -t 10 -sp "Enter IPMI Password (default: CHANGE_ME): " IPMI_PASS
 echo  # 換行
-IPMI_PASS=${IPMI_PASS:-admin123}
+IPMI_PASS=${IPMI_PASS:-CHANGE_ME}
 
 # 顯示使用者輸入的資訊
 echo "Using the following IPMI credentials:"

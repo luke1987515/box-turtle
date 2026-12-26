@@ -8,7 +8,7 @@
 echo %date% 
 echo %time% 
 echo =============================================================
-ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P admin123 sdr
+ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME sdr
 ping 127.0.0.1 -n 3 > nul 
 echo =============================================================
 echo. 
