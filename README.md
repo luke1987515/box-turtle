@@ -22,10 +22,12 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > 2026-12-26（小修）：`Windos_fio_Stress_HDD_PowerShell` 更正拼字為 `Windows_…`；刪除 python_word 5 個大 json（2 個可再生产物＋3 個與輸入樣本 byte-identical 的冗餘副本；3 個 `output.json` 為工具輸入樣本、保留）。
 >
 > 2026-12-26（第四回合：命名統一）：59 個目錄改名為全小寫 snake_case＋範圍前綴＋平台後綴（`_win`／`_linux`，跨平台不加、py 工具預設不加）；`run_vastdata` 整併入 `misc_scripts/`。索引同步更新，舊名見文末「舊名→新名對照表」。目錄內檔案名稱維持原樣（如 `Get-DiskChassisMap.py`）；各目錄 `MIGRATED_FROM.md` 屬歷史紀錄不改。
+>
+> 2026-12-26（第五回合：去重 phase 1）：刪除 19 個 byte 相同冗餘複本（`Template_change_*`、`Template_bak.docx`、`sample_back.docx`、`README_bak.md`、Office `~$` 暫存档、日期版生成產物、teraterm 重複 `cygterm.exe`、`archive/bash_menu_list_example` 側重複 cygwin ipmitool 二進位——正本在 `robot_dqa/tool/`）；`docx_report_tools/gui_app/0903_old_date/` 與 `rvi_icf_run_win` 3 支日期版 bat 移入 `archive/`；`sg_hdd_off_win/` 整併入 `jbod_disk_power_ctrl_win/sg_HDD_off.bat`（目錄刪除）。各工具目錄自包含樣本（sample.docx、Template.doc 等）因腳本以相對路徑引用，維持原狀；功能整併（phase 2）待定。
 
 ## 結構總覽
 
-（2026-12-26 整理，70 個子目錄、713 檔；主要語言：Batch、Robot Framework、
+（2026-12-26 第五回合整理，69 個子目錄、694 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制
@@ -38,13 +40,12 @@ Bash、PowerShell、Python）
 | `jbod_onoff_win` | 機櫃開關機（搭配 LCUS-1 relay） |
 | `lcus1_ch340t_relay_win` | CH340T USB 供電 relay：driver 資訊、com port 取得 |
 | `jbod_hdd_power_ipmitool_win` | 用 ipmitool 控制磁碟電源 on/off |
-| `jbod_disk_power_ctrl_win` | JBOD 磁碟電源控制工具（bat 選單；sg_HDD on/off，含 78/108 機箱變體） |
+| `jbod_disk_power_ctrl_win` | JBOD 磁碟電源控制工具（bat 選單；sg_HDD on/off，含 78/108 機箱變體與通用版 `sg_HDD_off.bat`，2026-12-26 第五回合自 `sg_hdd_off_win` 整併） |
 | `disk_led_v10_4_linux` | 磁碟 LED 工具（10.4 版） |
 | `disk_cache_ctrl_win` | 磁碟 write cache 檢查/設定（ps1） |
 | `jbod_disk_chassis_map` | Disk→JBOD chassis/bay 對應工具（Disk#/廠牌/型號/容量/機箱/bay/SN），smartctl 完整型號自動偵測（Windows ps1 / Linux py） |
 | `disk_cache_off_win` / `disk_online_toggle_win` | 快速切換 write cache / disk online-offline |
 | `jbod_compat_test_win` | 相容性測試 bat（write caching、156HDD offline/online） |
-| `sg_hdd_off_win` | 用 sg 工具讓 HDD offline |
 | `scsi_device_scan_win` | SCSI 設備掃描 bat |
 | `system_sd_list_linux` | 系統 SD 清單（linux） |
 
@@ -72,7 +73,7 @@ Bash、PowerShell、Python）
 | `rvi_fan_sweep_iometer_linux` | 風扇掃頻＋IOMeter RVI 分段自動化（preflight→13 階 PWM→4K/256K 雙場景→報告；Ubuntu 原生 IOMeter，含 icf 集） |
 | `zelus_fan_lock_iometer_win` | 風扇鎖速＋IOMeter（Windows bat；OEM raw 指令鎖 chassis 風扇、13 階 PWM×雙場景、記錄 chassis/PSU 風扇轉速） |
 | `rvi_icf_capture_win` | 擷取 RVI icf（bat） |
-| `rvi_icf_run_win` | 自動執行 RVI icf（bat，多版本） |
+| `rvi_icf_run_win` | 自動執行 RVI icf（bat；日期版快照移入 `archive/rvi_icf_run_win_20260616/`） |
 | `fio_script` | fio 腳本（bat/sh 雙版本） |
 | `fio_semi_auto_v2_linux` | fio 半自動工具 2.0（cfg/sh，多國語） |
 | `fio_hdd_stress_win` | Windows HDD fio 壓力測試（ps1；原名 Windos 拼字錯誤，2026-12-26 更正） |
@@ -93,7 +94,7 @@ Bash、PowerShell、Python）
 | `exp_console_linux` / `exp_console_counters_linux` | EXP console 擷取（Linux，含 counter 檢查版；內容完全相同重複的 `get_EXP_console/` 已刪） |
 | `e1s_temp_read_linux` | 讀 E1S 溫度 |
 | `misc_scripts/127_BMC_data_reading_for_30_times` | BMC 讀值 30 次（bat） |
-| `archive/bash_menu_list_example` / `archive/linux_bash_menu_list_example` | bash 選單示例（內含 ipmitool/sg 工具、BMC 密碼/時間 bat） |
+| `archive/bash_menu_list_example` / `archive/linux_bash_menu_list_example` | bash 選單示例（sg 工具保留；cygwin ipmitool 二進位與 `robot_dqa/tool/` 重複，第五回合已自本目錄刪除） |
 | `host_info_win` | 主機資訊（ps1） |
 | `misc_scripts/ipmitool_reboot.sh` | ipmitool 循環讀 sel time / 資訊（bash） |
 | `misc_scripts/minicom_script_counters.txt` | minicom 腳本範例：定時送 counters 並記錄輸出 |
@@ -135,6 +136,8 @@ Bash、PowerShell、Python）
 | `archive/Ofun(樂趣優先)` | 「樂趣優先」文件 |
 | `archive/新增資料夾` | 抽獎 bat |
 | `archive/sphinx` | Sphinx 文件練習 |
+| `archive/gui_app_0903_old_date` | `docx_report_tools/gui_app` 舊快照（2026-12-26 第五回合） |
+| `archive/rvi_icf_run_win_20260616` | `rvi_icf_run_win` 日期版 bat（2026-12-26 第五回合） |
 
 ## 環境說明
 
@@ -200,7 +203,7 @@ Bash、PowerShell、Python）
 | `python_xlsx_to_pdf_good_to_go` | `xlsx_to_pdf_report` |
 | `run_RVI_icf_auto` | `rvi_icf_run_win` |
 | `set_bmc_time` | `bmc_time_set` |
-| `sg_HDD_off` | `sg_hdd_off_win` |
+| `sg_HDD_off` | 整併入 `jbod_disk_power_ctrl_win/sg_HDD_off.bat`（第五回合目錄刪除） |
 | `sol_screen_all_EXP` | `sol_screen_all_exp_linux` |
 | `zv2_temp_ac_cycle_loop_Linux_Bash` | `zv2_temp_ac_cycle_loop_linux` |
 | `相容性測試_bat_檔` | `jbod_compat_test_win` |
