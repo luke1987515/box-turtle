@@ -28,10 +28,12 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > 2026-12-26（第六回合：小家族整併，phase 2）：四組純搬運（零腳本改動）——`ipmi_sdr_info_win`／`ipmi_sdr_loop_win`／`ipmi_sdr_analysis_linux` → `ipmi_sdr_tools`；`rvi_icf_capture_win`／`rvi_icf_run_win` → `rvi_icf_win`；`exp_console_counters_linux` 併入 `exp_console_linux`；`jbod_dual_exp_ac_cycle_win`／`_linux`／`_gpiod7_linux` → `jbod_dual_exp_ac_cycle`（gpiod7 版腳本改名 `ac_cycle_loop_gpiod7.sh` 避免與 linux 版同名衝突）。docx 兩工具箱（`docx_json_tools`／`docx_report_tools`）決議暫不合併（腳本相對路徑引用樣本，合併成本＞收益）。舊名見文末對照表。
 >
 > 2026-12-26（第七回合：disk_cache 家族整併）：`disk_cache_off_win`／`disk_online_toggle_win` 的 3 支快速 bat（`make_cache_off.bat`、`make_disk_offline.bat`、`make_disk_online.bat`）搬入 `disk_cache_ctrl_win` ps1 全套目錄，`disk_cache_off_win` 內 byte 相同 `dskcache.zip` 刪除（正本在 ctrl 目錄），兩目錄刪除。純搬運、零腳本改動。
+>
+> 2026-12-26（第八回合：generate_word_from_json 血統清理）：`generate_word_from_json_3`（與 `_4` 93% 相似、被取代）與 `generate_word_from_json/1/` 舊子目錄（py 與上層相同）搬入 `archive/generate_word_from_json_iterations/`；保留 original、`_2`（schema A：讀 `output.json`）與 `_4`（schema B：讀 `detailed_output.json`、唯一有執行產物）。注意：`_4` 程式讀 `detailed_output.json` 但目錄僅有 `output.json`，執行前需先改輸入檔名。另：BOM 兩目錄（`dqa_bom_classifier_rules`／`dqa_bom_sorter_gemini`）查證為零重複（不同技術路線、無共享檔案、無互相引用），不整併。
 
 ## 結構總覽
 
-（2026-12-26 第七回合整理，61 個子目錄、693 檔；主要語言：Batch、Robot Framework、
+（2026-12-26 第八回合整理，61 個子目錄、693 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制
