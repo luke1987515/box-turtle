@@ -18,10 +18,12 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > 2026-12-26（第二回合整理）：刪除 `__pycache__`／`*.bak`／無引用實驗複本（copy.robot、copy2.robot）等垃圾；根目錄 6 支散檔移入 `misc_scripts/`。
 >
 > 2026-12-26（第三回合整理）：練習／個人目錄（抽獎、WASM、Sphinx、Tkinter、選單示例、樂趣優先文件）移入 `archive/`；刪除與 `get_EXP_console_linux` 內容完全相同重複的 `get_EXP_console/`。
+>
+> 2026-12-26（小修）：`Windos_fio_Stress_HDD_PowerShell` 更正拼字為 `Windows_…`；刪除 python_word 5 個大 json（2 個可再生产物＋3 個與輸入樣本 byte-identical 的冗餘副本；3 個 `output.json` 為工具輸入樣本、保留）。
 
 ## 結構總覽
 
-（2026-12-26 整理，71 個子目錄、718 檔；主要語言：Batch、Robot Framework、
+（2026-12-26 整理，71 個子目錄、713 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制
@@ -71,7 +73,7 @@ Bash、PowerShell、Python）
 | `run_RVI_icf_auto` | 自動執行 RVI icf（bat，多版本） |
 | `fio_script` | fio 腳本（bat/sh 雙版本） |
 | `fio 半自動2.0` | fio 半自動工具 2.0（cfg/sh，多國語） |
-| `Windos_fio_Stress_HDD_PowerShell` | Windows HDD fio 壓力測試（ps1） |
+| `Windows_fio_Stress_HDD_PowerShell` | Windows HDD fio 壓力測試（ps1；原名 Windos 拼字錯誤，2026-12-26 更正） |
 | `IOmeter_bat_tool` | IOmeter 自動執行 bat 工具 |
 | `Expander_Uptime_Logger` | 壓力測試中輪詢 SAS expander uptime→CSV、下降自動標 RESET（expander reset 監控、單檔 ps1、96h 自動停） |
 | `generate_dd_file` | dd 檔案產生 + HDD wipe（`dd_Disk.sh`、`hdd_status.sh`） |
