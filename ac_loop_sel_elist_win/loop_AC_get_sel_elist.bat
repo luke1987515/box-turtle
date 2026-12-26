@@ -1,6 +1,6 @@
 @echo off
-:: Set JBOD AC Power On or Off with LCUS-1_CH340T_USB_powered_relay 
-:: https://github.com/luke1987515/box-turtle/tree/master/LCUS-1_CH340T_USB_powered_relay
+:: Set JBOD AC Power On or Off with lcus1_ch340t_relay_win 
+:: https://github.com/luke1987515/box-turtle/tree/master/lcus1_ch340t_relay_win
 :: 作者： luke.chen luke.chen@aicipc.com.tw
 
 :: 整個過程
@@ -10,12 +10,12 @@
 :: 2. Clear SEL elist (sel clear)
 :: 3. JBOD Power off
 :: 循環節
-:: 1. LCUS-1_CH340T_USB_powered_relay : on
+:: 1. lcus1_ch340t_relay_win : on
 :: 2. Wait 120 sec JBOD ready (ping 127.0.0.1 -n 121 > nul) 
 :: 3. Get SEL elist (sel elist)
 :: 4. Log SEL elist (with time and count)
 :: 5. Clear SEL elist (sel clear)
-:: 6. LCUS-1_CH340T_USB_powered_relay : off
+:: 6. lcus1_ch340t_relay_win : off
 :: 7. Wait 30 sec JBOD AC off
 
 SETLOCAL ENABLEDELAYEDEXPANSION
@@ -43,7 +43,7 @@ for /F "usebackq tokens=1,2 delims==" %%i in (`wmic os get LocalDateTime /VALUE 
 set ldt=%ldt:~0,4%-%ldt:~4,2%-%ldt:~6,2%T%ldt:~8,2%:%ldt:~10,2%:%ldt:~12,2%
 echo Local date is [%ldt%]
 
-:: 1. LCUS-1_CH340T_USB_powered_relay : on
+:: 1. lcus1_ch340t_relay_win : on
 call CH340T_AC_on.bat
 
 :: 2. Wait 120 sec JBOD ready (ping 127.0.0.1 -n 121 > nul) 
@@ -66,7 +66,7 @@ echo ---------------------  >> %Log_File_Name%.txt
 echo ipmitool.exe -I lanplus -H %BMC_IP% -U admin -P %BMC_Password% sel clear
 ipmitool.exe -I lanplus -H %BMC_IP% -U admin -P %BMC_Password% sel clear
 
-:: 6. LCUS-1_CH340T_USB_powered_relay : off
+:: 6. lcus1_ch340t_relay_win : off
 call CH340T_AC_off.bat
 
 :: 7. Wait 30 sec JBOD AC off

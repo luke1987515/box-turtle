@@ -142,8 +142,8 @@ fi
 mkdir -p /root/rvi
 TMPD=$(mktemp -d)
 git clone -q --depth 1 "$REPO_URL" "$TMPD/box-turtle" || die "git clone failed (no internet?)"
-[ -d "$TMPD/box-turtle/RVI_fan_sweep_iometer" ] || die "repo layout unexpected (RVI_fan_sweep_iometer missing)"
-cp -a "$TMPD/box-turtle/RVI_fan_sweep_iometer/." /root/rvi/
+[ -d "$TMPD/box-turtle/rvi_fan_sweep_iometer_linux" ] || die "repo layout unexpected (rvi_fan_sweep_iometer_linux missing)"
+cp -a "$TMPD/box-turtle/rvi_fan_sweep_iometer_linux/." /root/rvi/
 rm -rf "$TMPD"
 echo "pipeline installed: $(ls /root/rvi | tr '\n' ' ')"
 

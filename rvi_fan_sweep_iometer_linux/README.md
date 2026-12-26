@@ -79,7 +79,7 @@ On an untouched Ubuntu 24.04 server (root):
 
 ```bash
 git clone --depth 1 https://github.com/luke1987515/box-turtle.git
-bash box-turtle/RVI_fan_sweep_iometer/setup_fresh_dut.sh \
+bash box-turtle/rvi_fan_sweep_iometer_linux/setup_fresh_dut.sh \
     [--from-dut user@existing-dut-ip] [--no-preflight]
 ```
 

@@ -8,7 +8,7 @@
 * `使用 ChatGPT 做了一些嘗試，如這個資料夾裡的內容。
 python-docx 無法完整地把 word 檔轉換到 json ，所以也無法從 json 轉換成 word。`
 * 嘗試的 git 如下面的路徑
-* [https://github.com/luke1987515/box-turtle/tree/master/python_word](https://github.com/luke1987515/box-turtle/tree/master/python_word)
+* [https://github.com/luke1987515/box-turtle/tree/master/docx_json_tools](https://github.com/luke1987515/box-turtle/tree/master/docx_json_tools)
 
 如果是簡單的 word 檔，是可以轉換。
 但是當 Word 檔之中有，圖片、頁首、頁尾，就無法處理。上述的 圖片、頁首、頁尾 都會丟失。
