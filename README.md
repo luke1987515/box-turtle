@@ -24,10 +24,12 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > 2026-12-26（第四回合：命名統一）：59 個目錄改名為全小寫 snake_case＋範圍前綴＋平台後綴（`_win`／`_linux`，跨平台不加、py 工具預設不加）；`run_vastdata` 整併入 `misc_scripts/`。索引同步更新，舊名見文末「舊名→新名對照表」。目錄內檔案名稱維持原樣（如 `Get-DiskChassisMap.py`）；各目錄 `MIGRATED_FROM.md` 屬歷史紀錄不改。
 >
 > 2026-12-26（第五回合：去重 phase 1）：刪除 19 個 byte 相同冗餘複本（`Template_change_*`、`Template_bak.docx`、`sample_back.docx`、`README_bak.md`、Office `~$` 暫存档、日期版生成產物、teraterm 重複 `cygterm.exe`、`archive/bash_menu_list_example` 側重複 cygwin ipmitool 二進位——正本在 `robot_dqa/tool/`）；`docx_report_tools/gui_app/0903_old_date/` 與 `rvi_icf_run_win` 3 支日期版 bat 移入 `archive/`；`sg_hdd_off_win/` 整併入 `jbod_disk_power_ctrl_win/sg_HDD_off.bat`（目錄刪除）。各工具目錄自包含樣本（sample.docx、Template.doc 等）因腳本以相對路徑引用，維持原狀；功能整併（phase 2）待定。
+>
+> 2026-12-26（第六回合：小家族整併，phase 2）：四組純搬運（零腳本改動）——`ipmi_sdr_info_win`／`ipmi_sdr_loop_win`／`ipmi_sdr_analysis_linux` → `ipmi_sdr_tools`；`rvi_icf_capture_win`／`rvi_icf_run_win` → `rvi_icf_win`；`exp_console_counters_linux` 併入 `exp_console_linux`；`jbod_dual_exp_ac_cycle_win`／`_linux`／`_gpiod7_linux` → `jbod_dual_exp_ac_cycle`（gpiod7 版腳本改名 `ac_cycle_loop_gpiod7.sh` 避免與 linux 版同名衝突）。docx 兩工具箱（`docx_json_tools`／`docx_report_tools`）決議暫不合併（腳本相對路徑引用樣本，合併成本＞收益）。舊名見文末對照表。
 
 ## 結構總覽
 
-（2026-12-26 第五回合整理，69 個子目錄、694 檔；主要語言：Batch、Robot Framework、
+（2026-12-26 第六回合整理，63 個子目錄、694 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制
@@ -53,9 +55,7 @@ Bash、PowerShell、Python）
 
 | 目錄 | 說明 |
 |---|---|
-| `jbod_dual_exp_ac_cycle_win` | 雙 EXP AC cycle loop（Windows bat，Pri/Sec） |
-| `jbod_dual_exp_ac_cycle_linux` | 同上，Linux 版 |
-| `jbod_dual_exp_ac_cycle_gpiod7_linux` | GPIOD7 relay 版（附 lxRW_x64） |
+| `jbod_dual_exp_ac_cycle` | 雙 EXP AC cycle loop（跨平台，第六回合整併：Windows bat Pri/Sec＋Linux `ac_cycle_loop.sh`；GPIOD7 relay 版 `ac_cycle_loop_gpiod7.sh` 附 lxRW_x64；win 的 `off.bat`／`on.bat` 為 CH340T relay 控制，與 `lcus1_ch340t_relay_win` 同內容） |
 | `jbod_bmc_dc_cycle_win` | BMC DC cycle（PowerShell，帶 retry） |
 | `ac_loop_sel_elist_win` | AC loop + SEL/elist 擷取（CH340T relay，Windows） |
 | `zv2_temp_ac_cycle_loop_linux` | ZV2 溫度保護 AC cycle loop（BMC SEL mark 方案） |
@@ -72,8 +72,7 @@ Bash、PowerShell、Python）
 | `hdd_rvi_test_win` | HDD RVI 測試（PowerShell：掃描排除系統碟、關 write cache、FIO 隨機寫入與基準 IOPS 比較判定 Pass/Fail、CSV 報告） |
 | `rvi_fan_sweep_iometer_linux` | 風扇掃頻＋IOMeter RVI 分段自動化（preflight→13 階 PWM→4K/256K 雙場景→報告；Ubuntu 原生 IOMeter，含 icf 集） |
 | `zelus_fan_lock_iometer_win` | 風扇鎖速＋IOMeter（Windows bat；OEM raw 指令鎖 chassis 風扇、13 階 PWM×雙場景、記錄 chassis/PSU 風扇轉速） |
-| `rvi_icf_capture_win` | 擷取 RVI icf（bat） |
-| `rvi_icf_run_win` | 自動執行 RVI icf（bat；日期版快照移入 `archive/rvi_icf_run_win_20260616/`） |
+| `rvi_icf_win` | RVI icf 自動化（第六回合整併：擷取 `get_RVI_icf_auto.bat`＋執行 `run_RVI_icf_auto.bat`；日期版快照移入 `archive/rvi_icf_run_win_20260616/`） |
 | `fio_script` | fio 腳本（bat/sh 雙版本） |
 | `fio_semi_auto_v2_linux` | fio 半自動工具 2.0（cfg/sh，多國語） |
 | `fio_hdd_stress_win` | Windows HDD fio 壓力測試（ps1；原名 Windos 拼字錯誤，2026-12-26 更正） |
@@ -85,13 +84,11 @@ Bash、PowerShell、Python）
 
 | 目錄 | 說明 |
 |---|---|
-| `ipmi_sdr_info_win` | 擷取 IPMI SDR（bat） |
-| `ipmi_sdr_loop_win` | 循環讀 IPMI SDR（bat） |
-| `ipmi_sdr_analysis_linux` | SDR 分析腳本 |
+| `ipmi_sdr_tools` | IPMI SDR 工具族（第六回合整併：擷取 `get_IPMI_SDR_info.bat`／循環讀 `loop_ipmi_sdr.bat`——Windows；分析 `ipmi_sdr_analysis_241226.sh`——Linux） |
 | `bmc_time_set` / `bmc_time_compare_linux` | BMC 時間設定 / 比對 |
 | `sol_screen_all_exp_linux` | SOL 截圖（all EXP） |
 | `minicom_exp_info_linux` | minicom 抓 EXP 資訊 |
-| `exp_console_linux` / `exp_console_counters_linux` | EXP console 擷取（Linux，含 counter 檢查版；內容完全相同重複的 `get_EXP_console/` 已刪） |
+| `exp_console_linux` | EXP console 擷取（Linux；counter 檢查版 `get_EXP_console_with_check_counters.sh` 第六回合併入；內容完全相同重複的 `get_EXP_console/` 已刪） |
 | `e1s_temp_read_linux` | 讀 E1S 溫度 |
 | `misc_scripts/127_BMC_data_reading_for_30_times` | BMC 讀值 30 次（bat） |
 | `archive/bash_menu_list_example` / `archive/linux_bash_menu_list_example` | bash 選單示例（sg 工具保留；cygwin ipmitool 二進位與 `robot_dqa/tool/` 重複，第五回合已自本目錄刪除） |
@@ -159,9 +156,9 @@ Bash、PowerShell、Python）
 | `IOmeter_bat_tool` | `iometer_runner_win` |
 | `J2026-01-G5` | `j2026_nvme_info_linux` |
 | `JBOD_BMC_DC_Cycle_PowerShell_Script` | `jbod_bmc_dc_cycle_win` |
-| `JBOD_DUAL_EXP_AC_cycle` | `jbod_dual_exp_ac_cycle_win` |
-| `JBOD_DUAL_EXP_AC_cycle_Linux` | `jbod_dual_exp_ac_cycle_linux` |
-| `JBOD_DUAL_EXP_AC_cycle_Linux(GPIOD7)` | `jbod_dual_exp_ac_cycle_gpiod7_linux` |
+| `JBOD_DUAL_EXP_AC_cycle` | 整併入 `jbod_dual_exp_ac_cycle`（第六回合） |
+| `JBOD_DUAL_EXP_AC_cycle_Linux` | 整併入 `jbod_dual_exp_ac_cycle`（第六回合） |
+| `JBOD_DUAL_EXP_AC_cycle_Linux(GPIOD7)` | 整併入 `jbod_dual_exp_ac_cycle/ac_cycle_loop_gpiod7.sh`（第六回合） |
 | `JBOD_Disk_Power_Controller_Tool` | `jbod_disk_power_ctrl_win` |
 | `JBOD_Enable_Disable_Smart_FAN_Set_duty` | `jbod_smart_fan_duty_win` |
 | `JBOD_LED_Behavior` | `jbod_led_behavior` |
@@ -185,14 +182,14 @@ Bash、PowerShell、Python）
 | `gemini-bom-sorter` | `dqa_bom_sorter_gemini` |
 | `generate_dd_file` | `dd_file_gen_linux` |
 | `get_EXP_console_linux` | `exp_console_linux` |
-| `get_EXP_console_with_check_counters_linux` | `exp_console_counters_linux` |
-| `get_IPMI_SDR_info` | `ipmi_sdr_info_win` |
-| `get_RVI_icf_auto` | `rvi_icf_capture_win` |
+| `get_EXP_console_with_check_counters_linux` | 整併入 `exp_console_linux/`（第六回合） |
+| `get_IPMI_SDR_info` | 整併入 `ipmi_sdr_tools/`（第六回合） |
+| `get_RVI_icf_auto` | 整併入 `rvi_icf_win/`（第六回合） |
 | `get_local_date_time_win` | `local_datetime_win` |
 | `get_system_sd_list_linux` | `system_sd_list_linux` |
-| `ipmi_sdr_analysis` | `ipmi_sdr_analysis_linux` |
+| `ipmi_sdr_analysis` | 整併入 `ipmi_sdr_tools/`（第六回合） |
 | `loop_AC_get_sel_elist_win` | `ac_loop_sel_elist_win` |
-| `loop_ipmi_sdr` | `ipmi_sdr_loop_win` |
+| `loop_ipmi_sdr` | 整併入 `ipmi_sdr_tools/`（第六回合） |
 | `make_4U60_SE_4U90_SE_tarball_script` | `se_tarball_4u60_4u90_linux` |
 | `make_cache_off` | `disk_cache_off_win` |
 | `make_disk_online` | `disk_online_toggle_win` |
@@ -201,7 +198,7 @@ Bash、PowerShell、Python）
 | `pydocx_docx` | `docx_report_tools` |
 | `python_word` | `docx_json_tools` |
 | `python_xlsx_to_pdf_good_to_go` | `xlsx_to_pdf_report` |
-| `run_RVI_icf_auto` | `rvi_icf_run_win` |
+| `run_RVI_icf_auto` | 整併入 `rvi_icf_win/`（第六回合） |
 | `set_bmc_time` | `bmc_time_set` |
 | `sg_HDD_off` | 整併入 `jbod_disk_power_ctrl_win/sg_HDD_off.bat`（第五回合目錄刪除） |
 | `sol_screen_all_EXP` | `sol_screen_all_exp_linux` |
