@@ -26,10 +26,12 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > 2026-12-26（第五回合：去重 phase 1）：刪除 19 個 byte 相同冗餘複本（`Template_change_*`、`Template_bak.docx`、`sample_back.docx`、`README_bak.md`、Office `~$` 暫存档、日期版生成產物、teraterm 重複 `cygterm.exe`、`archive/bash_menu_list_example` 側重複 cygwin ipmitool 二進位——正本在 `robot_dqa/tool/`）；`docx_report_tools/gui_app/0903_old_date/` 與 `rvi_icf_run_win` 3 支日期版 bat 移入 `archive/`；`sg_hdd_off_win/` 整併入 `jbod_disk_power_ctrl_win/sg_HDD_off.bat`（目錄刪除）。各工具目錄自包含樣本（sample.docx、Template.doc 等）因腳本以相對路徑引用，維持原狀；功能整併（phase 2）待定。
 >
 > 2026-12-26（第六回合：小家族整併，phase 2）：四組純搬運（零腳本改動）——`ipmi_sdr_info_win`／`ipmi_sdr_loop_win`／`ipmi_sdr_analysis_linux` → `ipmi_sdr_tools`；`rvi_icf_capture_win`／`rvi_icf_run_win` → `rvi_icf_win`；`exp_console_counters_linux` 併入 `exp_console_linux`；`jbod_dual_exp_ac_cycle_win`／`_linux`／`_gpiod7_linux` → `jbod_dual_exp_ac_cycle`（gpiod7 版腳本改名 `ac_cycle_loop_gpiod7.sh` 避免與 linux 版同名衝突）。docx 兩工具箱（`docx_json_tools`／`docx_report_tools`）決議暫不合併（腳本相對路徑引用樣本，合併成本＞收益）。舊名見文末對照表。
+>
+> 2026-12-26（第七回合：disk_cache 家族整併）：`disk_cache_off_win`／`disk_online_toggle_win` 的 3 支快速 bat（`make_cache_off.bat`、`make_disk_offline.bat`、`make_disk_online.bat`）搬入 `disk_cache_ctrl_win` ps1 全套目錄，`disk_cache_off_win` 內 byte 相同 `dskcache.zip` 刪除（正本在 ctrl 目錄），兩目錄刪除。純搬運、零腳本改動。
 
 ## 結構總覽
 
-（2026-12-26 第六回合整理，63 個子目錄、694 檔；主要語言：Batch、Robot Framework、
+（2026-12-26 第七回合整理，61 個子目錄、693 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制
@@ -44,9 +46,8 @@ Bash、PowerShell、Python）
 | `jbod_hdd_power_ipmitool_win` | 用 ipmitool 控制磁碟電源 on/off |
 | `jbod_disk_power_ctrl_win` | JBOD 磁碟電源控制工具（bat 選單；sg_HDD on/off，含 78/108 機箱變體與通用版 `sg_HDD_off.bat`，2026-12-26 第五回合自 `sg_hdd_off_win` 整併） |
 | `disk_led_v10_4_linux` | 磁碟 LED 工具（10.4 版） |
-| `disk_cache_ctrl_win` | 磁碟 write cache 檢查/設定（ps1） |
+| `disk_cache_ctrl_win` | 磁碟 write cache 檢查/設定＋disk online/offline 控制（ps1 全套；第七回合整併 3 支快速 bat：`make_cache_off.bat`／`make_disk_offline.bat`／`make_disk_online.bat`；含 dskcache.zip） |
 | `jbod_disk_chassis_map` | Disk→JBOD chassis/bay 對應工具（Disk#/廠牌/型號/容量/機箱/bay/SN），smartctl 完整型號自動偵測（Windows ps1 / Linux py） |
-| `disk_cache_off_win` / `disk_online_toggle_win` | 快速切換 write cache / disk online-offline |
 | `jbod_compat_test_win` | 相容性測試 bat（write caching、156HDD offline/online） |
 | `scsi_device_scan_win` | SCSI 設備掃描 bat |
 | `system_sd_list_linux` | 系統 SD 清單（linux） |
@@ -191,8 +192,8 @@ Bash、PowerShell、Python）
 | `loop_AC_get_sel_elist_win` | `ac_loop_sel_elist_win` |
 | `loop_ipmi_sdr` | 整併入 `ipmi_sdr_tools/`（第六回合） |
 | `make_4U60_SE_4U90_SE_tarball_script` | `se_tarball_4u60_4u90_linux` |
-| `make_cache_off` | `disk_cache_off_win` |
-| `make_disk_online` | `disk_online_toggle_win` |
+| `make_cache_off` | 整併入 `disk_cache_ctrl_win/`（第七回合） |
+| `make_disk_online` | 整併入 `disk_cache_ctrl_win/`（第七回合） |
 | `minicom_get_exp_info` | `minicom_exp_info_linux` |
 | `print_time` | `print_time_linux` |
 | `pydocx_docx` | `docx_report_tools` |
