@@ -14,10 +14,12 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > 2026-12-26：整併 8 個獨立 repo 為子目錄（AIC 筆記、SES 燈號、JBOD 磁碟電源
 > 控制、Smart FAN、HDD RVI、兩個 BOM AI 工具、python-docx 工具集）；來源與
 > history 狀態見各目錄 `MIGRATED_FROM.md`。
+>
+> 2026-12-26（第二回合整理）：刪除 `__pycache__`／`*.bak`／無引用實驗複本（copy.robot、copy2.robot）等垃圾；根目錄 6 支散檔移入 `misc_scripts/`。
 
 ## 結構總覽
 
-（2026-12-26 整理，78 個子目錄、700+ 檔；主要語言：Batch、Robot Framework、
+（2026-12-26 整理，79 個子目錄、719 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制
@@ -84,11 +86,11 @@ Bash、PowerShell、Python）
 | `minicom_get_exp_info` | minicom 抓 EXP 資訊 |
 | `get_EXP_console` / `_linux` / `_with_check_counters_linux` | EXP console 擷取（Windows/Linux，含 counter 檢查版） |
 | `Read_E1S_Temp` | 讀 E1S 溫度 |
-| `127_BMC_data_reading_for_30_times` | BMC 讀值 30 次（根目錄單檔） |
+| `misc_scripts/127_BMC_data_reading_for_30_times` | BMC 讀值 30 次（bat） |
 | `bash_menu_list_example` / `linux_bash_menu_list_example` | bash 選單示例（內含 ipmitool/sg 工具、BMC 密碼/時間 bat） |
 | `Get-HostInfo` | 主機資訊（ps1） |
-| `ipmitool_reboot.sh` | ipmitool 循環讀 sel time / 資訊（bash，根目錄單檔） |
-| `minicom_script_counters.txt` | minicom 腳本範例：定時送 counters 並記錄輸出（根目錄單檔） |
+| `misc_scripts/ipmitool_reboot.sh` | ipmitool 循環讀 sel time / 資訊（bash） |
+| `misc_scripts/minicom_script_counters.txt` | minicom 腳本範例：定時送 counters 並記錄輸出 |
 
 ### DQA / 測試自動化
 
@@ -118,10 +120,10 @@ Bash、PowerShell、Python）
 | `J2026-01-G5` | J2026 NVMe 資訊擷取（sh） |
 | `run_vastdata` | vastdata 相關 |
 | `print_time` | 顯示時間（sh） |
-| `run.bash` | JBOF NVMe SSD 數量記錄 loop（bash，含時間戳，根目錄單檔） |
-| `set_1920x1080.sh` | CentOS 7.4 解析度設定（xrandr/gtf，放 /etc/profile.d，根目錄單檔） |
+| `misc_scripts/run.bash` | JBOF NVMe SSD 數量記錄 loop（bash，含時間戳） |
+| `misc_scripts/set_1920x1080.sh` | CentOS 7.4 解析度設定（xrandr/gtf，放 /etc/profile.d） |
 | `get_local_date_time_win` | 取本機日期時間 ISO 格式（bat，wmic） |
-| `interactive_console_output.xml` | Robot Framework Interactive Console 輸出範例（vscode extension 產，根目錄單檔） |
+| `misc_scripts/interactive_console_output.xml` | Robot Framework Interactive Console 輸出範例（vscode extension 產） |
 | `luke8` / `luke9` | WebAssembly helloworld 練習 |
 | `Ofun(樂趣優先)` | 「樂趣優先」文件 |
 | `新增資料夾` | 抽獎 bat |

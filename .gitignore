@@ -1,3 +1,5 @@
 # 排除所有資料夾下的 .exe 檔案
 *.exe
 *.log
+__pycache__/
+*.pyc
