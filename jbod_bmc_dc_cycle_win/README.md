@@ -21,7 +21,7 @@
    * Windows 10 / Windows Server 2016 或更高版本。  
    * 以 **系統管理員權限** 執行 PowerShell。  
 2. **相依工具**：
-   * **ipmitool.exe**：請確保腳本目錄下存在此執行檔，用於發送遠端電源指令。（2026-12-27 第九回合：原隨附的 `ipmitool.zip` 與 `robot_dqa/tool/ipmitool-1.8.18-cygwin-binary/` 內容 byte 相同，已刪除以減重；可直接複製該目錄的 exe＋cygwin dll，或自 [ipmitool.org](https://ipmitool.org) 下載 Windows 版。）
+   * **ipmitool.exe**：請確保腳本目錄下存在此執行檔，用於發送遠端電源指令。（2026-12-27 第九回合刪 `ipmitool.zip`、第十回合移除 `robot_dqa/tool/ipmitool-1.8.18-cygwin-binary/`；Windows 版取得方式見 `robot_dqa/tool/README.md`——官方僅提供原始碼，需以 Cygwin 自建或使用第三方預編譯版。）
 3. **遠端伺服器配置**：  
    * 目標伺服器的 BMC IP 需設定為 192.168.11.11（或依需求修改腳本內容）。  
    * BMC 帳號：admin / 密碼：CHANGE_ME。

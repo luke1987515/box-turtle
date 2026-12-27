@@ -12,7 +12,7 @@ ${file_name}    file_with_variable
 BMC 1
     Set Suite Variable    ${file_name}    BMC_name
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
-    ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} raw 0x3a 0x33
+    ${result}    Run    ipmitool.exe ${bmc_login} raw 0x3a 0x33
     Log to console    ${\n}
     Log to console    ${result}
     Create File    ${EXECDIR}/${file_name}.txt    ${result}
@@ -26,7 +26,7 @@ BMC 1
 BMC - mc selftest
     Set Suite Variable    ${file_name}    BMC_mc_selftest
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME mc info
-    ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} mc selftest
+    ${result}    Run    ipmitool.exe ${bmc_login} mc selftest
     Log to console    ${\n}
     Log to console    ${result}
     Create File    ${EXECDIR}/${file_name}.txt    ${result}

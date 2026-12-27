@@ -8,8 +8,9 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 `iometer_runner_win` 與 `jbod_led_behavior` 兩個子專案），之後陸續把各測試環境
 用到的 Batch / Bash / PowerShell / Python / Robot Framework 腳本放了進來。
 
-> 部分目錄內附帶工具本體（`ipmitool.exe`、`sg_*.exe`、cygwin dll、`lxRW_x64`
-> 等），僅供自己的測試機使用。
+> 部分目錄內附帶工具本體（`sg_*.exe`、`lxRW_x64` 等），僅供自己的測試機使用。
+> Tera Term／ipmitool 等第三方工具本體已於 2026-12-27（第十回合）移除，改由測試人員
+> 自行下載，安裝說明見 `robot_dqa/tool/README.md`。
 
 > 2026-12-26：整併 8 個獨立 repo 為子目錄（AIC 筆記、SES 燈號、JBOD 磁碟電源
 > 控制、Smart FAN、HDD RVI、兩個 BOM AI 工具、python-docx 工具集）；來源與
@@ -32,10 +33,19 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > 2026-12-26（第八回合：generate_word_from_json 血統清理）：`generate_word_from_json_3`（與 `_4` 93% 相似、被取代）與 `generate_word_from_json/1/` 舊子目錄（py 與上層相同）搬入 `archive/generate_word_from_json_iterations/`；保留 original、`_2`（schema A：讀 `output.json`）與 `_4`（schema B：讀 `detailed_output.json`、唯一有執行產物）。注意：`_4` 程式讀 `detailed_output.json` 但目錄僅有 `output.json`，執行前需先改輸入檔名。另：BOM 兩目錄（`dqa_bom_classifier_rules`／`dqa_bom_sorter_gemini`）查證為零重複（不同技術路線、無共享檔案、無互相引用），不整併。
 >
 > 2026-12-27（第九回合：測試人員瘦身＋去重＋客戶報告移除）：①`archive/` 整包搬出 repo（練習／舊快照／個人文件，74 檔；本地留存 `~/repos/box-turtle-archive/`，同日另建 repo `luke1987515/box-turtle-archive` 收存——**公開**；原內含的客戶報告樣本已移除，history 重寫為單一 commit、舊物件已清除）——文末舊名對照表中「移入 archive」項目屬歷史紀錄；②刪 byte 相同純重複：`jbod_bmc_dc_cycle_win/ipmitool.zip`（與 `robot_dqa/tool/ipmitool-1.8.18-cygwin-binary/` 七檔逐一驗證相同）、`jbod_onoff_win/LCUS-1_CH340T_USB_powered_relay/`（與 `lcus1_ch340t_relay_win/` 相同；`JBOD ONOFF2.bat` 用的是桌機絕對路徑，不受影響）；③移除客戶報告樣本：`docx_report_tools/` 內 `RD/RE260326A11-PSG_SB204-SU DVT Test Report` 三份、`final_report_with_cover.docx`、含實際型號的 `cover_data.csv`（已換成 `gui_app/` 佔位符版）、`Doc. Number-PSG_{Model_Name}_REPORT….docx`。注意：各 `Template.doc/docx` 仍含型號識別字（SB202-SU／XP1-…），屬腳本相對路徑引用的功能模板，暫留；去識別化另行決定。**git history 仍含已刪檔，徹底移除需 history 重寫（待定）。**
+>
+> 2026-12-27（第十回合：第三方工具二進位移除）：`robot_dqa/tool/` 不再隨附工具本體——
+> cygwin 版 ipmitool 1.8.18 目錄全刪；Teraterm 4.106 僅保留自製資產 `script/exp_sensor.ttl` 與
+> `Collector/`（日誌收集器），程式檔刪除（共 82 檔）。3 支 .robot 檔同步修改：ttermpro 改經
+> `TERATERM_DIR` 環境變數定位（未設則用 PATH 的 `ttermpro.exe`）；6 處 active 的
+> `tool/ipmitool-…/ipmitool.exe` 寫死路徑改用 PATH 的 `ipmitool.exe`（2.2／3.01／6.2.04 各 2 處；
+> 已註解的歷史行未動）。下載／自建說明寫入 `robot_dqa/tool/README.md`：Tera Term 走官方 OSDN 或
+> `choco install teraterm`；ipmitool 官方無 Windows 二進位，附 Cygwin 自建步驟與第三方預編譯連結。
+> **git history 仍含這些二進位，與第九回合殘留一併待 history 重寫（待定）。**
 
 ## 結構總覽
 
-（2026-12-27 第九回合整理，60 個子目錄、639 檔；主要語言：Batch、Robot Framework、
+（2026-12-27 第十回合整理，60 個子目錄、557 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制

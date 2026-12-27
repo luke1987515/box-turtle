@@ -31,8 +31,9 @@ Perform Hot-swap the power module and power cord ten times, and verify the funct
     Set Suite Variable    ${file_name}    EXP_console_sensor
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
     ${result}    Run    del /S EXP_console_sensor.txt
-    ${result}    Run
-    ...    ${EXECDIR}/tool/teraterm-4.106/ttermpro.exe /I /C=3 /BAUD=38400 /L=${EXECDIR}/${file_name}.txt /M=${EXECDIR}/tool/teraterm-4.106/script/exp_sensor.ttl
+    ${teraterm_dir}=    Get Environment Variable    TERATERM_DIR    ${EMPTY}
+    ${ttermpro}=    Set Variable If    ${teraterm_dir}    "${teraterm_dir}/ttermpro.exe"    ttermpro.exe
+    ${result}    Run    ${ttermpro} /I /C=3 /BAUD=38400 /L=${EXECDIR}/${file_name}.txt /M=${EXECDIR}/tool/teraterm-4.106/script/exp_sensor.ttl
     Log to console    ${\n}
     Log to console    ${result}
     #Create File    ${EXECDIR}/${file_name}.txt    ${result}
@@ -100,7 +101,7 @@ Test Case sel list
     Set Suite Variable    ${file_name}    BMC_sel_list
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel clear
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
-    ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel list
+    ${result}    Run    ipmitool.exe ${bmc_login} sel list
     Log to console    ${\n}
     Log to console    ${result}
     Create File    ${EXECDIR}/${file_name}.txt    ${result}
@@ -115,7 +116,7 @@ Test Case sel elist
     Set Suite Variable    ${file_name}    BMC_sel_elist
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel clear
     #${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe -I lanplus -H 192.168.11.11 -U admin -P CHANGE_ME fru
-    ${result}    Run    ${EXECDIR}/tool/ipmitool-1.8.18-cygwin-binary/ipmitool.exe ${bmc_login} sel elist
+    ${result}    Run    ipmitool.exe ${bmc_login} sel elist
     Log to console    ${\n}
     Log to console    ${result}
     Create File    ${EXECDIR}/${file_name}.txt    ${result}
