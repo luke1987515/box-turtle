@@ -30,10 +30,12 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 > 2026-12-26（第七回合：disk_cache 家族整併）：`disk_cache_off_win`／`disk_online_toggle_win` 的 3 支快速 bat（`make_cache_off.bat`、`make_disk_offline.bat`、`make_disk_online.bat`）搬入 `disk_cache_ctrl_win` ps1 全套目錄，`disk_cache_off_win` 內 byte 相同 `dskcache.zip` 刪除（正本在 ctrl 目錄），兩目錄刪除。純搬運、零腳本改動。
 >
 > 2026-12-26（第八回合：generate_word_from_json 血統清理）：`generate_word_from_json_3`（與 `_4` 93% 相似、被取代）與 `generate_word_from_json/1/` 舊子目錄（py 與上層相同）搬入 `archive/generate_word_from_json_iterations/`；保留 original、`_2`（schema A：讀 `output.json`）與 `_4`（schema B：讀 `detailed_output.json`、唯一有執行產物）。注意：`_4` 程式讀 `detailed_output.json` 但目錄僅有 `output.json`，執行前需先改輸入檔名。另：BOM 兩目錄（`dqa_bom_classifier_rules`／`dqa_bom_sorter_gemini`）查證為零重複（不同技術路線、無共享檔案、無互相引用），不整併。
+>
+> 2026-12-27（第九回合：測試人員瘦身＋去重＋客戶報告移除）：①`archive/` 整包搬出 repo（練習／舊快照／個人文件，74 檔；本地留存 `~/repos/box-turtle-archive/`，不上 GitHub）——文末舊名對照表中「移入 archive」項目屬歷史紀錄；②刪 byte 相同純重複：`jbod_bmc_dc_cycle_win/ipmitool.zip`（與 `robot_dqa/tool/ipmitool-1.8.18-cygwin-binary/` 七檔逐一驗證相同）、`jbod_onoff_win/LCUS-1_CH340T_USB_powered_relay/`（與 `lcus1_ch340t_relay_win/` 相同；`JBOD ONOFF2.bat` 用的是桌機絕對路徑，不受影響）；③移除客戶報告樣本：`docx_report_tools/` 內 `RD/RE260326A11-PSG_SB204-SU DVT Test Report` 三份、`final_report_with_cover.docx`、含實際型號的 `cover_data.csv`（已換成 `gui_app/` 佔位符版）、`Doc. Number-PSG_{Model_Name}_REPORT….docx`。注意：各 `Template.doc/docx` 仍含型號識別字（SB202-SU／XP1-…），屬腳本相對路徑引用的功能模板，暫留；去識別化另行決定。**git history 仍含已刪檔，徹底移除需 history 重寫（待定）。**
 
 ## 結構總覽
 
-（2026-12-26 第八回合整理，61 個子目錄、693 檔；主要語言：Batch、Robot Framework、
+（2026-12-27 第九回合整理，60 個子目錄、639 檔；主要語言：Batch、Robot Framework、
 Bash、PowerShell、Python）
 
 ### JBOD 機櫃 / 磁碟控制
@@ -43,7 +45,7 @@ Bash、PowerShell、Python）
 | `jbod_smart_fan_duty_win` | Smart FAN 啟用/停用、fan duty 設定（2026-12-26 自獨立 repo 整併；舊 2 檔快照目錄退役） |
 | `jbod_led_behavior` | LED 行為測試（4U24、J4078-01 等） |
 | `jbod_ses_led_test_win` | SES 燈號測試（HA201-TP 自動＋24pcs 手動 bat；batch 時代原版，Robot Framework 版見 `robot_dqa`） |
-| `jbod_onoff_win` | 機櫃開關機（搭配 LCUS-1 relay） |
+| `jbod_onoff_win` | 機櫃開關機（relay 控制腳本見 `lcus1_ch340t_relay_win`；內嵌副本已於第九回合刪除） |
 | `lcus1_ch340t_relay_win` | CH340T USB 供電 relay：driver 資訊、com port 取得 |
 | `jbod_hdd_power_ipmitool_win` | 用 ipmitool 控制磁碟電源 on/off |
 | `jbod_disk_power_ctrl_win` | JBOD 磁碟電源控制工具（bat 選單；sg_HDD on/off，含 78/108 機箱變體與通用版 `sg_HDD_off.bat`，2026-12-26 第五回合自 `sg_hdd_off_win` 整併） |
@@ -94,7 +96,6 @@ Bash、PowerShell、Python）
 | `exp_console_linux` | EXP console 擷取（Linux；counter 檢查版 `get_EXP_console_with_check_counters.sh` 第六回合併入；內容完全相同重複的 `get_EXP_console/` 已刪） |
 | `e1s_temp_read_linux` | 讀 E1S 溫度 |
 | `misc_scripts/127_BMC_data_reading_for_30_times` | BMC 讀值 30 次（bat） |
-| `archive/bash_menu_list_example` / `archive/linux_bash_menu_list_example` | bash 選單示例（sg 工具保留；cygwin ipmitool 二進位與 `robot_dqa/tool/` 重複，第五回合已自本目錄刪除） |
 | `host_info_win` | 主機資訊（ps1） |
 | `misc_scripts/ipmitool_reboot.sh` | ipmitool 循環讀 sel time / 資訊（bash） |
 | `misc_scripts/minicom_script_counters.txt` | minicom 腳本範例：定時送 counters 並記錄輸出 |
@@ -124,7 +125,6 @@ Bash、PowerShell、Python）
 | `pdf_reader2` | PDF 讀取（py） |
 | `system_info_checker` | 系統資訊檢查（py） |
 | `aic_notes` | AIC 實驗室筆記（DQA_Host_MAC、機台記錄 j4u78-01／j4u108-01／sb201-vg、aic_login.sh；2026-12-26 自獨立 repo「AIC 筆記」整併） |
-| `archive/simple_tkinter_gui` | Tkinter GUI 練習（py） |
 | `j2026_nvme_info_linux` | J2026 NVMe 資訊擷取（sh） |
 | `misc_scripts/vastdata.txt` | vastdata 相關（2026-12-26 自 `run_vastdata/` 整併） |
 | `print_time_linux` | 顯示時間（sh） |
@@ -132,12 +132,8 @@ Bash、PowerShell、Python）
 | `misc_scripts/set_1920x1080.sh` | CentOS 7.4 解析度設定（xrandr/gtf，放 /etc/profile.d） |
 | `local_datetime_win` | 取本機日期時間 ISO 格式（bat，wmic） |
 | `misc_scripts/interactive_console_output.xml` | Robot Framework Interactive Console 輸出範例（vscode extension 產） |
-| `archive/luke8` / `archive/luke9` | WebAssembly helloworld 練習 |
-| `archive/Ofun(樂趣優先)` | 「樂趣優先」文件 |
-| `archive/新增資料夾` | 抽獎 bat |
-| `archive/sphinx` | Sphinx 文件練習 |
-| `archive/gui_app_0903_old_date` | `docx_report_tools/gui_app` 舊快照（2026-12-26 第五回合） |
-| `archive/rvi_icf_run_win_20260616` | `rvi_icf_run_win` 日期版 bat（2026-12-26 第五回合） |
+
+> 練習／個人文件（抽獎、WASM、Sphinx、Tkinter、選單示例、樂趣優先、舊快照）原在 `archive/`，2026-12-27 第九回合整包搬出 repo，不再隨 repo 發布。
 
 ## 環境說明
 
