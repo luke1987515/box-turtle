@@ -31,7 +31,7 @@ AIC/DQA 相關測試腳本與工具集合。最早是 2018 年練習 Git 用的�
 >
 > 2026-12-26（第八回合：generate_word_from_json 血統清理）：`generate_word_from_json_3`（與 `_4` 93% 相似、被取代）與 `generate_word_from_json/1/` 舊子目錄（py 與上層相同）搬入 `archive/generate_word_from_json_iterations/`；保留 original、`_2`（schema A：讀 `output.json`）與 `_4`（schema B：讀 `detailed_output.json`、唯一有執行產物）。注意：`_4` 程式讀 `detailed_output.json` 但目錄僅有 `output.json`，執行前需先改輸入檔名。另：BOM 兩目錄（`dqa_bom_classifier_rules`／`dqa_bom_sorter_gemini`）查證為零重複（不同技術路線、無共享檔案、無互相引用），不整併。
 >
-> 2026-12-27（第九回合：測試人員瘦身＋去重＋客戶報告移除）：①`archive/` 整包搬出 repo（練習／舊快照／個人文件，74 檔；本地留存 `~/repos/box-turtle-archive/`，同日另建**私人** repo `luke1987515/box-turtle-archive` 收存——內含客戶報告樣本，勿改公開）——文末舊名對照表中「移入 archive」項目屬歷史紀錄；②刪 byte 相同純重複：`jbod_bmc_dc_cycle_win/ipmitool.zip`（與 `robot_dqa/tool/ipmitool-1.8.18-cygwin-binary/` 七檔逐一驗證相同）、`jbod_onoff_win/LCUS-1_CH340T_USB_powered_relay/`（與 `lcus1_ch340t_relay_win/` 相同；`JBOD ONOFF2.bat` 用的是桌機絕對路徑，不受影響）；③移除客戶報告樣本：`docx_report_tools/` 內 `RD/RE260326A11-PSG_SB204-SU DVT Test Report` 三份、`final_report_with_cover.docx`、含實際型號的 `cover_data.csv`（已換成 `gui_app/` 佔位符版）、`Doc. Number-PSG_{Model_Name}_REPORT….docx`。注意：各 `Template.doc/docx` 仍含型號識別字（SB202-SU／XP1-…），屬腳本相對路徑引用的功能模板，暫留；去識別化另行決定。**git history 仍含已刪檔，徹底移除需 history 重寫（待定）。**
+> 2026-12-27（第九回合：測試人員瘦身＋去重＋客戶報告移除）：①`archive/` 整包搬出 repo（練習／舊快照／個人文件，74 檔；本地留存 `~/repos/box-turtle-archive/`，同日另建 repo `luke1987515/box-turtle-archive` 收存——**公開**；原內含的客戶報告樣本已移除，history 重寫為單一 commit、舊物件已清除）——文末舊名對照表中「移入 archive」項目屬歷史紀錄；②刪 byte 相同純重複：`jbod_bmc_dc_cycle_win/ipmitool.zip`（與 `robot_dqa/tool/ipmitool-1.8.18-cygwin-binary/` 七檔逐一驗證相同）、`jbod_onoff_win/LCUS-1_CH340T_USB_powered_relay/`（與 `lcus1_ch340t_relay_win/` 相同；`JBOD ONOFF2.bat` 用的是桌機絕對路徑，不受影響）；③移除客戶報告樣本：`docx_report_tools/` 內 `RD/RE260326A11-PSG_SB204-SU DVT Test Report` 三份、`final_report_with_cover.docx`、含實際型號的 `cover_data.csv`（已換成 `gui_app/` 佔位符版）、`Doc. Number-PSG_{Model_Name}_REPORT….docx`。注意：各 `Template.doc/docx` 仍含型號識別字（SB202-SU／XP1-…），屬腳本相對路徑引用的功能模板，暫留；去識別化另行決定。**git history 仍含已刪檔，徹底移除需 history 重寫（待定）。**
 
 ## 結構總覽
 
@@ -133,7 +133,7 @@ Bash、PowerShell、Python）
 | `local_datetime_win` | 取本機日期時間 ISO 格式（bat，wmic） |
 | `misc_scripts/interactive_console_output.xml` | Robot Framework Interactive Console 輸出範例（vscode extension 產） |
 
-> 練習／個人文件（抽獎、WASM、Sphinx、Tkinter、選單示例、樂趣優先、舊快照）原在 `archive/`，2026-12-27 第九回合整包搬出 repo，改由私人 repo `luke1987515/box-turtle-archive` 收存（內含客戶報告樣本，勿公開），不隨本 repo 發布。
+> 練習／個人文件（抽獎、WASM、Sphinx、Tkinter、選單示例、樂趣優先、舊快照）原在 `archive/`，2026-12-27 第九回合整包搬出 repo，改由 repo `luke1987515/box-turtle-archive` 收存（公開；客戶報告樣本已移除、history 重寫），不隨本 repo 發布。
 
 ## 環境說明
 
